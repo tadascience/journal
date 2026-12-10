@@ -31,6 +31,8 @@ workstreams without finding the context switching burdensome.
 
 Blue bands highlight weekdays and grey bands mark weekends. Connected dots show streaks. The dashed line marks where journal coverage ends on December 10.
 
+**Green** · xeus-r and hera &nbsp; **Blue** · shi and tada.shi &nbsp; **Brown** · xeus and xeus-r-htmlwidget
+
 ## Daily summaries
 
 - [02](2026-12-02.md) — Opened a simpler CMake build workflow for xeus-r.
