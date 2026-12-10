@@ -25,6 +25,12 @@ applying ChatGPT-generated code; on December 9, Romain began working directly
 with Claude and Codex. By December 10, Romain could alternate between the two
 workstreams without finding the context switching burdensome.
 
+On December 10, Romain also started this journal. Entries for January to
+November were rebuilt from public project records, and activity graphs now show
+Romain’s own work by workstream. Romain decided to count only the issue closures
+Romain made, so maintainers closing older issues no longer show up as Romain’s
+activity.
+
 ## Activity
 
 ![Journal activity by repository in December 2026 with entries through December
@@ -45,4 +51,4 @@ counted in Paris time.](github-volume.png)
 - [07](2026-12-07.md) — Moved xeus-r toward cpp11, fixed UTF-8 handling, and sketched shi's C++20 API.
 - [08](2026-12-08.md) — Advanced the native R REPL, improved build tooling, and expanded shi's design.
 - [09](2026-12-09.md) — Started working with Claude and Codex as the native REPL neared merge and shi's MVP opened.
-- [10](2026-12-10.md) — Merged the native R REPL and shi's MVP, moved xeus-r to Pixi, and split out hera.
+- [10](2026-12-10.md) — Merged the native REPL and shi's MVP, moved xeus-r to Pixi, and started the journal.
