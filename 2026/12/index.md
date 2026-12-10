@@ -29,9 +29,9 @@ workstreams without finding the context switching burdensome.
 
 ![Project activity timeline for December 1–31, with entries through December 10. Connected dots show consecutive days of activity.](activity.png)
 
-Blue bands highlight weekdays and grey bands mark weekends. Connected dots show streaks. The dashed line marks where journal coverage ends on December 10.
-
 **Green** · xeus-r and hera &nbsp; **Blue** · shi and tada.shi &nbsp; **Brown** · xeus and xeus-r-htmlwidget
+
+Blue bands mark weekdays · Lines show streaks · Recorded through Dec 10
 
 ## Daily summaries
 
