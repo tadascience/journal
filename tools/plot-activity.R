@@ -68,7 +68,22 @@ projects <- unique(activity$repo)
 if (any(activity$day < 1 | activity$day > max(counts$day))) {
   stop("Extend github-events.csv through the latest daily entry.", call. = FALSE)
 }
-projects <- projects[order(tolower(dirname(projects)), tolower(basename(projects)), projects)]
+# Rows are grouped by workstream, then ordered by first activity.
+# Repositories without a workstream are one-offs, shown in grey at the bottom.
+workstreams <- c(
+  "jupyter-xeus/xeus-r" = "R kernel", "tadascience/hera" = "R kernel",
+  "tadascience/shi" = "shi", "tadascience/tada.shi" = "shi",
+  "jupyter-xeus/xeus" = "xeus and widgets",
+  "romainfrancois/xeus-r-htmlwidget" = "xeus and widgets"
+)
+workstream_colors <- c("R kernel" = "#036853", "shi" = "#315CB2",
+                       "xeus and widgets" = "#8A4A22", "Other" = "#98A2AD")
+workstream_of <- function(repo) {
+  ws <- unname(workstreams[repo])
+  factor(ifelse(is.na(ws), "Other", ws), levels = names(workstream_colors))
+}
+first_active <- tapply(activity$day, activity$repo, min)[projects]
+projects <- projects[order(workstream_of(projects), first_active, tolower(projects))]
 if (annual) {
   repo_events <- read.csv(file.path(folder, "github-events-by-repo.csv"))
   if (!all(c("day", "repo", "events", "commits") %in% names(repo_events)) ||
@@ -103,19 +118,26 @@ if (annual) {
   cutoff <- max(counts$day) + 0.5
 }
 activity$row <- length(projects) + 1 - match(activity$repo, projects)
-streaks <- activity[paste(activity$repo, activity$day + 1) %in% paste(activity$repo, activity$day), ]
+activity$workstream <- workstream_of(activity$repo)
+# Runs of consecutive active periods, drawn as ribbons in the yearly view.
+activity <- activity[order(activity$repo, activity$day), ]
+# In monthly graphs, a weekend without an entry does not end a streak.
+joined <- function(a, b) {
+  b - a == 1 || (!annual && b - a > 1 &&
+                   all(as.POSIXlt(dates[seq(a + 1, b - 1)])$wday %in% c(0, 6)))
+}
+n_act <- nrow(activity)
+run_id <- cumsum(c(TRUE, !mapply(joined, activity$day[-n_act], activity$day[-1]) |
+                     activity$repo[-1] != activity$repo[-n_act]))
+runs <- do.call(rbind, lapply(split(activity, run_id), function(r) {
+  data.frame(row = r$row[1], workstream = r$workstream[1],
+             start = min(r$day), end = max(r$day))
+}))
+runs <- runs[runs$end > runs$start, ]
 
-project_colors <- c(
-  "jupyter-xeus/xeus-r" = "#036853", "tadascience/hera" = "#036853",
-  "tadascience/shi" = "#315CB2", "tadascience/tada.shi" = "#315CB2",
-  "jupyter-xeus/xeus" = "#8A4A22", "romainfrancois/xeus-r-htmlwidget" = "#8A4A22"
-)
-activity$color <- unname(project_colors[activity$repo])
-activity$color[is.na(activity$color)] <- "#315CB2"
-streaks$color <- activity$color[match(streaks$repo, activity$repo)]
 
 future <- calendar$day > cutoff
-day_boundaries <- calendar$day[-1] - 0.5
+day_boundaries <- if (annual) numeric() else calendar$day[-1] - 0.5
 # Tints of the tada.science pink accent (#E99AB9).
 pink_bands <- function(alternate, future) {
   ifelse(future, ifelse(alternate, "#FEFCFD", "#FDF8FA"),
@@ -129,8 +151,7 @@ if (annual) {
   month_edges <- c(0.5, axis_days[-1], last_edge)
   band_edges <- sort(unique(c(month_edges, cutoff)))
   bands <- data.frame(left = head(band_edges, -1), right = tail(band_edges, -1))
-  alternate <- findInterval(bands$left, month_edges) %% 2L == 0L
-  bands$fill <- pink_bands(alternate, bands$left >= cutoff)
+  bands$fill <- pink_bands(TRUE, bands$left >= cutoff)
 } else {
   weekend <- calendar$weekday %in% c(0, 6)
   calendar$fill <- pink_bands(weekend, future)
@@ -143,9 +164,8 @@ if (annual) {
 activity_panel <- function(bottom, top, guides, axis_position) {
   month_guides <- if (annual && axis_position == "top") axis_days else numeric()
   ggplot() +
-    geom_rect(data = bands, aes(xmin = left, xmax = right, fill = fill),
-              ymin = bottom, ymax = top) +
-    scale_fill_identity() +
+    annotate("rect", xmin = bands$left, xmax = bands$right,
+             ymin = bottom, ymax = top, fill = bands$fill) +
     annotate("segment", x = 0.5, xend = cutoff, y = guides, yend = guides,
              colour = "#A5BACB", linewidth = 0.23) +
     annotate("segment", x = cutoff, xend = last_edge, y = guides, yend = guides,
@@ -173,28 +193,40 @@ labels <- sprintf('<span style="color: #727A84;">%s/</span>**%s**',
 rows <- seq_along(projects)
 streak_limits <- c(0.55, length(projects) + 0.45)
 streak_plot <- activity_panel(streak_limits[1], streak_limits[2], rows, "top") +
-  geom_segment(data = streaks, aes(x = day, xend = day + 1, y = row, yend = row, colour = color),
-               linewidth = 0.9) +
-  scale_colour_identity() +
   scale_y_continuous(breaks = rows, labels = labels, limits = streak_limits, expand = expansion(0)) +
-  theme(axis.text.y.left = ggtext::element_markdown(hjust = 0, margin = margin(r = 8)))
+  scale_colour_manual(values = workstream_colors, guide = "none") +
+  scale_fill_manual(name = NULL, values = workstream_colors) +
+  guides(fill = guide_legend(override.aes = list(size = 3.2), order = 1)) +
+  theme(axis.text.y.left = ggtext::element_markdown(hjust = 0, margin = margin(r = 8)),
+        legend.position = "bottom", legend.box = "vertical", legend.spacing.y = unit(2, "pt"),
+        legend.title = ggtext::element_markdown())
+# Ribbons behind the dots join consecutive active days or weeks.
+period_word <- if (annual) "week" else "day"
+streak_plot <- streak_plot +
+  labs(caption = sprintf(paste("A dot marks a %s with a journal entry for the repository.",
+                               if (annual) "Ribbons join consecutive weeks."
+                               else "Ribbons join consecutive days, bridging weekends without entries."),
+                         period_word)) +
+  theme(plot.caption = element_text(hjust = 0.5, colour = "#727A84", size = 10,
+                                    margin = margin(t = 8))) +
+  geom_segment(data = runs, aes(x = start, xend = end, y = row, yend = row, colour = workstream),
+               linewidth = 5.5, alpha = 0.3, lineend = "round")
 if (annual) {
-  smallest <- if (any(activity$volume == 0)) "0–4" else "1–4"
-  activity$volume <- cut(activity$volume, breaks = c(-Inf, 4, 24, Inf),
-                         labels = c(smallest, "5–24", "25+"))
+  size_breaks <- c(1, 10, 50, 200)
+  size_breaks <- size_breaks[seq_len(max(2L, findInterval(max(activity$volume) - 1, size_breaks) + 1L))]
   streak_plot <- streak_plot +
-    geom_point(data = activity, aes(day, row, fill = color, size = volume),
+    geom_point(data = activity, aes(day, row, fill = workstream, size = volume),
                shape = 21, colour = "white", stroke = 0.45) +
-    scale_size_manual(name = paste0("Public GitHub events<br>",
-                                    '<span style="color: #727A84;">',
-                                    "PRs opened or merged · issues opened or closed · +1 for commits",
-                                    "</span>"),
-                      values = c(2.4, 4, 6), drop = FALSE) +
-    guides(size = guide_legend(override.aes = list(fill = "#315CB2"))) +
-    theme(legend.position = "bottom", legend.title = ggtext::element_markdown())
+    scale_size(name = paste0("Public GitHub events per week<br>",
+                                  '<span style="color: #727A84;">',
+                                  "PRs opened or merged · issues opened · issues I closed · +1 for commits",
+                                  "</span>"),
+                    range = c(1.8, 6), breaks = size_breaks,
+                    limits = c(0, max(size_breaks, activity$volume))) +
+    guides(size = guide_legend(override.aes = list(fill = "#727A84"), order = 2))
 } else {
   streak_plot <- streak_plot +
-    geom_point(data = activity, aes(day, row, fill = color),
+    geom_point(data = activity, aes(day, row, fill = workstream),
                shape = 21, size = 3.2, colour = "white", stroke = 0.45)
 }
 
@@ -217,7 +249,7 @@ widths <- grid::unit.pmax(streak_graph$widths, volume_graph$widths)
 streak_graph$widths <- widths
 volume_graph$widths <- widths
 ggsave(file.path(folder, "activity.png"), streak_graph, width = 12.7,
-       height = 0.65 + length(projects) * 0.317 + if (annual) 0.3 else 0,
+       height = 0.65 + length(projects) * 0.317 + if (annual) 1.05 else 0.55,
        dpi = 170, bg = "white")
 ggsave(file.path(folder, "github-volume.png"), volume_graph, width = 12.7,
        height = 2.35, dpi = 170, bg = "white")

@@ -36,7 +36,7 @@ Through December 10, xeus-r merged the native R REPL, adopted cpp11 and Pixi, an
 
 The annual graphs group activity into Monday-start weeks. The first and last weeks show only the days within the January 1 to December 10 coverage period.
 
-![Journal activity by repository in 2026 through December 10. Dots mark weeks with at least one dated entry with activity counted by the graph. Dot size counts openings and merges of my pull requests, openings of my issues and closures I made, plus one point if I authored any public non-merge commits in that repository that week. Lines join consecutive weeks for the same repository.](activity.png)
+![Journal activity by repository in 2026 through December 10. Dots mark weeks with at least one dated entry with activity counted by the graph. Dot size counts openings and merges of my pull requests, openings of my issues and closures I made, plus one point if I authored any public non-merge commits in that repository that week. Colours mark workstreams, with one-off repositories in grey. Shaded ribbons join consecutive active weeks for the same repository.](activity.png)
 
 ![Weekly GitHub pull request openings and merges and issue openings and closures I made on items I authored in the repositories shown above. Weeks start on Monday in Paris time.](github-volume.png)
 

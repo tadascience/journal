@@ -42,6 +42,12 @@ in Paris time. Issue and pull request events must add up to the daily
 totals. Weekly dot size uses the event count plus one point if the
 repository had any qualifying commits that week.
 
+The streak graph colours repositories by workstream, as set in
+`tools/plot-activity.R`; other repositories are grey. Ribbons join
+consecutive weeks, or consecutive days in a monthly graph, where a
+repository has an entry. A monthly ribbon bridges a weekend without an
+entry.
+
 The streak graph uses repository headings and GitHub links in the daily
 entries. The volume graph uses `github-events.csv` in the month directory,
 with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
