@@ -29,7 +29,7 @@ workstreams without finding the context switching burdensome.
 
 ![Project activity timeline for December 1–31, with entries through December 10. Connected dots show consecutive days of activity.](activity.png)
 
-![Daily GitHub events across the same six repositories, through December 10 in Paris time. PR openings and merges and issue openings and closures each count as one event. The line peaks at 168 events on December 10.](github-volume.png)
+![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
 
 ## Daily summaries
 

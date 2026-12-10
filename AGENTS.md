@@ -43,3 +43,18 @@ existing entry as the model for headings and level of detail.
 - Agents may revise the overview and daily summaries in the index
   throughout the month. The author reviews and edits the index at
   month-end.
+
+## Counting GitHub activity
+
+- Count pull request openings and merges and issue openings and
+  closures on items authored by the journal's author. Use the
+  author's local calendar date.
+- Count an issue closure only when the author closed it, directly or
+  through their own commit or pull request. Check the `closed` event's
+  actor and, for a commit, its author. A maintainer closing one of the
+  author's issues, or someone else's fix closing it, is recorded in the
+  entry but not counted. Merges of the author's pull requests count,
+  whoever merges them.
+- For an entry that only records pull requests closing without merge,
+  or issues closed by someone else, add
+  `<!-- Omit from activity graphs -->` on its own line.

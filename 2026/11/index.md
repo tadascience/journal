@@ -19,7 +19,7 @@ November when the README correction closed without merging.
 
 ![Journal activity by repository for November 1–30. Connected dots show consecutive days with entries for the same repository.](activity.png)
 
-![Daily pull request openings and merges and issue openings and closures across the same three repositories, in Paris time. The line peaks at 18 events on November 20.](github-volume.png)
+![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
 
 ## Daily summaries
 

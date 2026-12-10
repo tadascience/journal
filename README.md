@@ -29,9 +29,25 @@ From the repository root, run `Rscript tools/plot-activity.R YYYY-MM`
 with `ggplot2` and `ggtext` installed. The script writes `activity.png`
 and `github-volume.png` in the month directory.
 
+For a year, run `Rscript tools/plot-activity.R YYYY`. The script reads
+daily entries from the month directories and writes both graphs in the
+year directory, grouped into Monday-start weeks. Keep the yearly
+`github-events.csv` there and number its days from January 1 through the
+coverage date. The first and last weeks can be partial.
+The year directory also holds `github-events-by-repo.csv` with
+`day`, `repo` (as `owner/name`), `events`, and `commits` columns.
+Include a row for each repository and day with events or public
+non-merge commits by the journal's author. Use the commit author date
+in Paris time. Issue and pull request events must add up to the daily
+totals. Weekly dot size uses the event count plus one point if the
+repository had any qualifying commits that week.
+
 The streak graph uses repository headings and GitHub links in the daily
 entries. The volume graph uses `github-events.csv` in the month directory,
 with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
-`issue_closed`. Enter one row per calendar day from the first of the
-month through the last day checked, including zero-count days. Use Paris
-dates and count events across the repositories shown in the streak graph.
+`issue_closed`. Enter one row per calendar day from
+the first of the month through the last day checked, including zero-count
+days. Use Paris dates and count events on issues and pull requests
+authored by the journal's author in the repositories shown in the
+streak graph. Count an issue closure only when the author closed it,
+directly or through their own commit or pull request (see `AGENTS.md`).

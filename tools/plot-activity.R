@@ -1,17 +1,20 @@
 #!/usr/bin/env Rscript
 
 library(ggplot2)
+invisible(Sys.setlocale("LC_TIME", "C"))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L || !grepl("^[0-9]{4}-(0[1-9]|1[0-2])$", args)) {
-  stop("Usage: Rscript tools/plot-activity.R YYYY-MM", call. = FALSE)
+if (length(args) != 1L || !grepl("^[0-9]{4}(-(0[1-9]|1[0-2]))?$", args)) {
+  stop("Usage: Rscript tools/plot-activity.R YYYY[-MM]", call. = FALSE)
 }
 
-month <- args[[1]]
-folder <- file.path(substr(month, 1, 4), substr(month, 6, 7))
-first_day <- as.Date(paste0(month, "-01"))
-next_month <- seq(first_day, by = "month", length.out = 2L)[2]
-dates <- seq(first_day, next_month - 1, by = "day")
+period <- args[[1]]
+annual <- nchar(period) == 4L
+year <- substr(period, 1, 4)
+folder <- if (annual) year else file.path(year, substr(period, 6, 7))
+first_day <- as.Date(paste0(period, if (annual) "-01-01" else "-01"))
+next_period <- seq(first_day, by = if (annual) "year" else "month", length.out = 2L)[2]
+dates <- seq(first_day, next_period - 1, by = "day")
 calendar <- data.frame(day = seq_along(dates), weekday = as.POSIXlt(dates)$wday)
 last_edge <- nrow(calendar) + 0.5
 
@@ -33,8 +36,15 @@ counts <- counts[order(counts$day), ]
 counts$events <- rowSums(counts[event_columns])
 cutoff <- max(counts$day) + 0.5
 
-files <- list.files(folder, pattern = paste0("^", month, "-[0-9]{2}[.]md$"), full.names = TRUE)
+entry_suffix <- if (annual) "-[0-9]{2}-[0-9]{2}" else "-[0-9]{2}"
+files <- list.files(folder, pattern = paste0("^", period, entry_suffix, "[.]md$"),
+                    full.names = TRUE, recursive = annual)
 entries <- lapply(files, readLines, warn = FALSE)
+include <- !vapply(entries, function(lines) {
+  "<!-- Omit from activity graphs -->" %in% lines
+}, logical(1))
+files <- files[include]
+entries <- entries[include]
 links <- unlist(lapply(entries, function(lines) {
   regmatches(lines, gregexpr("https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/", lines))
 }), use.names = FALSE)
@@ -47,7 +57,8 @@ activity <- do.call(rbind, Map(function(path, lines) {
     stop("Use owner/repo headings for ambiguous repository names in ", path, call. = FALSE)
   }
   matches <- repos[repo_names %in% headings | repos %in% headings]
-  data.frame(day = rep(as.integer(substr(basename(path), 9, 10)), length(matches)),
+  entry_date <- as.Date(substr(basename(path), 1, 10))
+  data.frame(day = rep(as.integer(entry_date - first_day) + 1L, length(matches)),
              repo = matches)
 }, files, entries))
 if (is.null(activity) || !nrow(activity)) {
@@ -57,7 +68,40 @@ projects <- unique(activity$repo)
 if (any(activity$day < 1 | activity$day > max(counts$day))) {
   stop("Extend github-events.csv through the latest daily entry.", call. = FALSE)
 }
-projects <- projects[order(basename(projects), projects)]
+projects <- projects[order(tolower(dirname(projects)), tolower(basename(projects)), projects)]
+if (annual) {
+  repo_events <- read.csv(file.path(folder, "github-events-by-repo.csv"))
+  if (!all(c("day", "repo", "events", "commits") %in% names(repo_events)) ||
+      anyNA(repo_events) || any(!repo_events$repo %in% projects) ||
+      any(!repo_events$day %in% counts$day) || any(repo_events$events < 0) ||
+      any(repo_events$events != floor(repo_events$events)) ||
+      any(repo_events$commits < 0 | repo_events$commits != floor(repo_events$commits)) ||
+      anyDuplicated(repo_events[c("day", "repo")])) {
+    stop("Use one row per repository and day with non-negative integer event and commit counts.",
+         call. = FALSE)
+  }
+  repo_totals <- tabulate(rep(repo_events$day, repo_events$events), nbins = nrow(counts))
+  if (any(repo_totals != counts$events)) {
+    stop("Repository event counts must add up to the daily event totals.", call. = FALSE)
+  }
+  january_offset <- (calendar$weekday[1] + 6L) %% 7L
+  week <- (calendar$day + january_offset - 1L) %/% 7L + 1L
+  counts <- aggregate(events ~ day, data = transform(counts, day = week[day]), sum)
+  activity <- unique(transform(activity, day = week[day]))
+  if (nrow(repo_events)) {
+    repo_weeks <- aggregate(cbind(events, commits) ~ day + repo,
+                            transform(repo_events, day = week[day]), sum)
+    repo_weeks$volume <- repo_weeks$events + as.integer(repo_weeks$commits > 0)
+    activity <- merge(activity, repo_weeks[c("day", "repo", "volume")],
+                      by = c("day", "repo"), all.x = TRUE)
+  } else {
+    activity$volume <- 0L
+  }
+  activity$volume[is.na(activity$volume)] <- 0L
+  calendar <- data.frame(day = seq_len(max(week)))
+  last_edge <- nrow(calendar) + 0.5
+  cutoff <- max(counts$day) + 0.5
+}
 activity$row <- length(projects) + 1 - match(activity$repo, projects)
 streaks <- activity[paste(activity$repo, activity$day + 1) %in% paste(activity$repo, activity$day), ]
 
@@ -70,32 +114,56 @@ activity$color <- unname(project_colors[activity$repo])
 activity$color[is.na(activity$color)] <- "#315CB2"
 streaks$color <- activity$color[match(streaks$repo, activity$repo)]
 
-weekend <- calendar$weekday %in% c(0, 6)
 future <- calendar$day > cutoff
-calendar$fill <- ifelse(weekend, "#F3F4F6", "#E4F0FB")
-calendar$fill[future] <- ifelse(weekend[future], "#FAFAFB", "#F1F6FC")
-mondays <- calendar$day[calendar$weekday == 1] - 0.5
+day_boundaries <- calendar$day[-1] - 0.5
+# Tints of the tada.science pink accent (#E99AB9).
+pink_bands <- function(alternate, future) {
+  ifelse(future, ifelse(alternate, "#FEFCFD", "#FDF8FA"),
+         ifelse(alternate, "#FDF6F9", "#FAE7EE"))
+}
+if (annual) {
+  month_start <- which(format(dates, "%d") == "01")
+  axis_days <- (month_start + january_offset - 1L) / 7 + 0.5
+  axis_labels <- format(dates[month_start], "%b")
+  major_boundaries <- numeric()
+  month_edges <- c(0.5, axis_days[-1], last_edge)
+  band_edges <- sort(unique(c(month_edges, cutoff)))
+  bands <- data.frame(left = head(band_edges, -1), right = tail(band_edges, -1))
+  alternate <- findInterval(bands$left, month_edges) %% 2L == 0L
+  bands$fill <- pink_bands(alternate, bands$left >= cutoff)
+} else {
+  weekend <- calendar$weekday %in% c(0, 6)
+  calendar$fill <- pink_bands(weekend, future)
+  major_boundaries <- calendar$day[calendar$weekday == 1] - 0.5
+  axis_days <- calendar$day
+  axis_labels <- format(dates, "%d")
+  bands <- transform(calendar, left = day - 0.5, right = day + 0.5)
+}
 
 activity_panel <- function(bottom, top, guides, axis_position) {
+  month_guides <- if (annual && axis_position == "top") axis_days else numeric()
   ggplot() +
-    geom_rect(data = calendar, aes(xmin = day - 0.5, xmax = day + 0.5, fill = fill),
+    geom_rect(data = bands, aes(xmin = left, xmax = right, fill = fill),
               ymin = bottom, ymax = top) +
     scale_fill_identity() +
     annotate("segment", x = 0.5, xend = cutoff, y = guides, yend = guides,
              colour = "#A5BACB", linewidth = 0.23) +
     annotate("segment", x = cutoff, xend = last_edge, y = guides, yend = guides,
              colour = "#DDE5ED", linewidth = 0.23) +
-    geom_vline(xintercept = calendar$day[-1] - 0.5, colour = "white", linewidth = 0.28) +
-    geom_vline(xintercept = mondays[mondays < cutoff], colour = "#8298AD", linewidth = 0.45) +
-    geom_vline(xintercept = mondays[mondays >= cutoff], colour = "#C4D1DD", linewidth = 0.35) +
+    geom_vline(xintercept = day_boundaries, colour = "white", linewidth = 0.28) +
+    geom_vline(xintercept = major_boundaries[major_boundaries < cutoff],
+               colour = "#8298AD", linewidth = 0.45) +
+    geom_vline(xintercept = major_boundaries[major_boundaries >= cutoff],
+               colour = "#C4D1DD", linewidth = 0.35) +
     geom_vline(xintercept = if (any(future)) cutoff else numeric(),
                colour = "#65788B", linetype = "dashed", linewidth = 0.35) +
-    scale_x_continuous(breaks = calendar$day, labels = format(dates, "%d"),
+    geom_vline(xintercept = month_guides, colour = "#8298AD", linewidth = 0.3) +
+    scale_x_continuous(breaks = axis_days, labels = axis_labels,
                        limits = c(0.5, last_edge), expand = expansion(0), position = axis_position) +
     theme_minimal(base_size = 12) +
     theme(panel.grid = element_blank(), axis.title = element_blank(),
           axis.text = element_text(colour = "#172A3C"),
-          axis.text.x = element_text(face = "bold", size = 9),
+          axis.text.x = element_text(face = "bold", size = 9, hjust = if (annual) 0 else 0.5),
           plot.margin = margin(6, 8, 6, 8),
           plot.title = element_text(face = "bold", colour = "#172A3C", size = 12))
 }
@@ -108,10 +176,27 @@ streak_plot <- activity_panel(streak_limits[1], streak_limits[2], rows, "top") +
   geom_segment(data = streaks, aes(x = day, xend = day + 1, y = row, yend = row, colour = color),
                linewidth = 0.9) +
   scale_colour_identity() +
-  geom_point(data = activity, aes(day, row, fill = color),
-             shape = 21, size = 3.2, colour = "white", stroke = 0.45) +
   scale_y_continuous(breaks = rows, labels = labels, limits = streak_limits, expand = expansion(0)) +
   theme(axis.text.y.left = ggtext::element_markdown(hjust = 0, margin = margin(r = 8)))
+if (annual) {
+  smallest <- if (any(activity$volume == 0)) "0–4" else "1–4"
+  activity$volume <- cut(activity$volume, breaks = c(-Inf, 4, 24, Inf),
+                         labels = c(smallest, "5–24", "25+"))
+  streak_plot <- streak_plot +
+    geom_point(data = activity, aes(day, row, fill = color, size = volume),
+               shape = 21, colour = "white", stroke = 0.45) +
+    scale_size_manual(name = paste0("Public GitHub events<br>",
+                                    '<span style="color: #727A84;">',
+                                    "PRs opened or merged · issues opened or closed · +1 for commits",
+                                    "</span>"),
+                      values = c(2.4, 4, 6), drop = FALSE) +
+    guides(size = guide_legend(override.aes = list(fill = "#315CB2"))) +
+    theme(legend.position = "bottom", legend.title = ggtext::element_markdown())
+} else {
+  streak_plot <- streak_plot +
+    geom_point(data = activity, aes(day, row, fill = color),
+               shape = 21, size = 3.2, colour = "white", stroke = 0.45)
+}
 
 ticks <- unique(round(pretty(c(0, max(1, counts$events)), n = 4)))
 volume_limits <- c(-0.02 * max(ticks), max(ticks))
@@ -121,7 +206,8 @@ volume_plot <- activity_panel(volume_limits[1], volume_limits[2], ticks, "bottom
   geom_point(data = counts, aes(day, events), shape = 21, fill = "#315CB2",
              colour = "white", stroke = 0.38, size = 2.4) +
   scale_y_continuous(breaks = ticks, limits = volume_limits, expand = expansion(0)) +
-  labs(title = "GitHub events per day")
+  labs(title = if (annual) "Weekly activity on my GitHub issues and PRs"
+       else "Daily activity on my GitHub issues and PRs")
 
 grDevices::pdf(NULL)
 streak_graph <- ggplotGrob(streak_plot)
@@ -131,6 +217,7 @@ widths <- grid::unit.pmax(streak_graph$widths, volume_graph$widths)
 streak_graph$widths <- widths
 volume_graph$widths <- widths
 ggsave(file.path(folder, "activity.png"), streak_graph, width = 12.7,
-       height = 0.65 + length(projects) * 0.317, dpi = 170, bg = "white")
+       height = 0.65 + length(projects) * 0.317 + if (annual) 0.3 else 0,
+       dpi = 170, bg = "white")
 ggsave(file.path(folder, "github-volume.png"), volume_graph, width = 12.7,
        height = 2.35, dpi = 170, bg = "white")
