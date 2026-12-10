@@ -23,6 +23,8 @@ existing entry as the model for headings and level of detail.
 
 - Summarise the day's workstreams, then group outcomes by repository and
   theme. Keep personal reflections grounded in what the author shared.
+- Refer to the author as Romain, never as I, including when rewording
+  the author's own reflections. Keep "we" when it means the team.
 - Check that counts match the activity for the date and that each issue
   or pull request link points to the right repository and item. Check
   that the final open-work section reflects the same date.

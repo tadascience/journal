@@ -11,8 +11,8 @@ dot marks a day with a journal entry for the repository. Ribbons join
 consecutive days, bridging weekends without entries.](activity.png)
 
 ![Daily GitHub pull request openings and merges, issue openings and issue
-closures I made, on items I authored in the repositories shown above, counted in
-Paris time.](github-volume.png)
+closures Romain made, on items Romain authored in the repositories shown above,
+counted in Paris time.](github-volume.png)
 
 ## Daily summaries
 

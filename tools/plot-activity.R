@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 
 library(ggplot2)
+author <- "Romain"
 invisible(Sys.setlocale("LC_TIME", "C"))
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -219,7 +220,7 @@ if (annual) {
                shape = 21, colour = "white", stroke = 0.45) +
     scale_size(name = paste0("Public GitHub events per week<br>",
                                   '<span style="color: #727A84;">',
-                                  "PRs opened or merged · issues opened · issues I closed · +1 for commits",
+                                  paste0("PRs opened or merged · issues opened · issues ", author, " closed · +1 for commits"),
                                   "</span>"),
                     range = c(1.8, 6), breaks = size_breaks,
                     limits = c(0, max(size_breaks, activity$volume))) +
@@ -238,8 +239,8 @@ volume_plot <- activity_panel(volume_limits[1], volume_limits[2], ticks, "bottom
   geom_point(data = counts, aes(day, events), shape = 21, fill = "#315CB2",
              colour = "white", stroke = 0.38, size = 2.4) +
   scale_y_continuous(breaks = ticks, limits = volume_limits, expand = expansion(0)) +
-  labs(title = if (annual) "Weekly activity on my GitHub issues and PRs"
-       else "Daily activity on my GitHub issues and PRs")
+  labs(title = if (annual) paste0("Weekly activity on ", author, "’s GitHub issues and PRs")
+       else paste0("Daily activity on ", author, "’s GitHub issues and PRs"))
 
 grDevices::pdf(NULL)
 streak_graph <- ggplotGrob(streak_plot)
