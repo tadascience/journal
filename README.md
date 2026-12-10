@@ -3,15 +3,14 @@
 Daily entries and monthly overviews of public-facing work across
 tadascience projects and the projects we contribute to.
 
-This repository is private.
-
 ## Layout
 
 - Daily entries live at `YYYY/MM/YYYY-MM-DD.md`.
 - Each daily entry groups work by repository, then by theme, and ends with
   what is still open.
-- Monthly overviews live at `YYYY/MM/YYYY-MM.md` and summarise the main
-  workstreams and outcomes, with links to the daily entries.
+- Monthly overviews live at `YYYY/MM/index.md` and cover the main
+  workstreams and outcomes. Each daily entry has a linked summary of
+  at most 100 characters.
 
 ## Conventions
 

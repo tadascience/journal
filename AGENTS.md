@@ -29,10 +29,16 @@ existing entry as the model for headings and level of detail.
 
 ## Writing a monthly overview
 
+- Keep the monthly overview in `YYYY/MM/index.md`, alongside its daily
+  entries.
 - Read the author's daily summaries for the month and use the detailed
   entries to verify milestones and current status. Preserve the author's
   reflections and priorities.
 - Describe the month's main workstreams, outcomes and changes in how
-  the author worked. Link to the daily entries for issue and pull
-  request detail.
-- For a month in progress, state which days the draft covers.
+  the author worked. Include one line per daily entry, in date order,
+  with a linked two-digit day label (`01`, `02`, and so on) and a summary
+  of at most 100 characters. Count the summary text separately from
+  the day label.
+- Agents may revise the overview and daily summaries in the index
+  throughout the month. The author reviews and edits the index at
+  month-end.

@@ -2,14 +2,21 @@
 
 So far this month, I’ve worked on two parallel streams around R and C++.
 
-In xeus-r, I moved more of the interpreter to cpp11 and helped bring the
-native R REPL into `main`. As 0.12.0 approaches, the kernel is moving away
-from IRkernel and taking ownership of its R runtime code. That gives hera
-a clearer role as a thin extension package. Pixi now provides the
-development and CI environment.
+In xeus-r, I started by keeping R on the main thread and moving xeus to
+a worker thread. That laid the groundwork for the native R REPL, which
+merged into `main` on December 10. I introduced cpp11 first as a build
+dependency, then used it for safer R calls and object handling in the
+interpreter. I also simplified the build and validation workflow, and
+Pixi became the shared environment for development and CI.
 
-The xeus-r work also helped shape shi, a header-only C++20 library for R
-interoperability. The 0.1.0 MVP came together alongside tada.shi, the
+As 0.12.0 approaches, xeus-r is moving away from IRkernel and taking
+ownership of the R code it needs to run. I moved HTTP serving for HTML
+widgets into the widget integration, and hera is becoming a thin package
+for extending the kernel.
+
+The xeus-r work on unwind protection and object lifetimes helped shape
+shi, a header-only C++20 library for R interoperability. The 0.1.0 MVP
+came together alongside tada.shi, the
 separate R package that distributes its headers. I expect the split to
 pay off, even though it adds work to keep the repositories in sync.
 
@@ -18,4 +25,26 @@ ChatGPT-generated code, then began working directly with Claude and
 Codex on December 9. By December 10, I could alternate between the two
 workstreams without finding the context switching burdensome.
 
-[7 December](2026-12-07.md) · [8 December](2026-12-08.md) · [9 December](2026-12-09.md) · [10 December](2026-12-10.md)
+## Activity
+
+■ Public-facing work recorded in the journal.
+
+| Project | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| xeus-r |  | ■ | ■ | ■ | ■ |  | ■ | ■ | ■ | ■ |
+| hera |  |  |  |  |  |  |  |  |  | ■ |
+| shi |  |  |  |  | ■ |  | ■ | ■ | ■ | ■ |
+| tada.shi |  |  |  |  |  |  |  |  | ■ | ■ |
+| xeus |  |  | ■ |  |  |  |  | ■ | ■ |  |
+| xeus-r-htmlwidget |  |  | ■ |  |  |  |  |  |  |  |
+
+## Daily summaries
+
+- [02](2026-12-02.md) — Opened a simpler CMake build workflow for xeus-r.
+- [03](2026-12-03.md) — Split R and xeus execution threads, moved widget HTTP serving, and opened the native REPL PR.
+- [04](2026-12-04.md) — Raised xeus-r dependency minimums and opened the cpp11 build integration.
+- [05](2026-12-05.md) — Merged cpp11 build and runtime changes, opened the Pixi proposal, and began shi API design.
+- [07](2026-12-07.md) — Moved xeus-r toward cpp11, fixed UTF-8 handling, and sketched shi's C++20 API.
+- [08](2026-12-08.md) — Advanced the native R REPL, improved build tooling, and expanded shi's design.
+- [09](2026-12-09.md) — Started working with Claude and Codex as the native REPL neared merge and shi's MVP opened.
+- [10](2026-12-10.md) — Merged the native R REPL and shi's MVP, moved xeus-r to Pixi, and split out hera.
