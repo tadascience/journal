@@ -24,6 +24,14 @@ existing entry as the model for headings and level of detail.
 - Summarise the day's workstreams, then group outcomes by repository and
   theme. Keep personal reflections grounded in what the author shared.
 - Agents draft; Romain edits. Never write as I.
+- End each page with its status line:
+  - `*Draft by <agents> from <sources>.*` until Romain edits it.
+  - `*Drafted by <agents>; edited by Romain.*` once Romain says it is
+    edited. Leave out "Drafted by" when the drafter is unknown.
+  - Add `; since revised by <agent>` when an agent changes an edited
+    page. Only Romain removes it, after reviewing the change.
+  - Mark a page edited only when Romain says so, and never remove
+    "edited by Romain".
 - Write records without a subject ("Opened…", "Merged…"), and overviews
   without one where possible. Name Romain only where a sentence needs
   someone, as in "Decision (Romain): …" or the graph descriptions.
@@ -46,6 +54,9 @@ existing entry as the model for headings and level of detail.
   with a linked two-digit day label (`01`, `02`, and so on) and a summary
   of at most 100 characters. Count the summary text separately from
   the day label.
+- Put `✎` after the day label of an entry edited by Romain, and `✎*`
+  when it was since revised by an agent. When a month uses markers,
+  explain them in one line under "Daily summaries".
 - Agents may revise the overview and daily summaries in the index
   throughout the month. The author reviews and edits the index at
   month-end.

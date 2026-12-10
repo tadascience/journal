@@ -77,4 +77,4 @@ repository.](activity.png)
 and issue closures Romain made, in the repositories shown above. Weeks start on
 Monday in Paris time.](github-volume.png)
 
-*Drafted by Codex and Claude from the monthly journal entries.*
+*Draft by Codex and Claude from the monthly journal entries.*

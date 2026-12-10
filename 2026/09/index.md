@@ -20,4 +20,4 @@ Paris time.](github-volume.png)
 - [16](2026-09-16.md) — Reduced the Shiny template to a smaller reticulate example.
 - [17](2026-09-17.md) — Added a Python availability check to the Shiny WebAssembly example.
 
-*Drafted by Codex from public project records.*
+*Draft by Codex from public project records.*

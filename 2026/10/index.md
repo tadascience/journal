@@ -30,4 +30,4 @@ Paris time.](github-volume.png)
 - [21](2026-10-21.md) — Added active widget views and cleaned up the xeus-r comm documentation.
 - [22](2026-10-22.md) — Added widget broadcasts and renamed the input callback method to on().
 
-*Drafted by Codex from public project records.*
+*Draft by Codex from public project records.*

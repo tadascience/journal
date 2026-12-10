@@ -43,11 +43,15 @@ Paris time.](github-volume.png)
 
 ## Daily summaries
 
+✎ edited by Romain; ✎* edited, then revised by an agent.
+
 - [02](2026-12-02.md) — Opened a simpler CMake build workflow for xeus-r.
 - [03](2026-12-03.md) — Split R and xeus execution threads, moved widget HTTP serving, and opened the native REPL PR.
 - [04](2026-12-04.md) — Raised xeus-r dependency minimums and opened the cpp11 build integration.
 - [05](2026-12-05.md) — Merged cpp11 build and runtime changes, opened the Pixi proposal, and began shi API design.
-- [07](2026-12-07.md) — Moved xeus-r toward cpp11, fixed UTF-8 handling, and sketched shi's C++20 API.
-- [08](2026-12-08.md) — Advanced the native R REPL, improved build tooling, and expanded shi's design.
-- [09](2026-12-09.md) — Started working with Claude and Codex as the native REPL neared merge and shi's MVP opened.
-- [10](2026-12-10.md) — Merged the native REPL and shi's MVP, moved xeus-r to Pixi, and started the journal.
+- [07](2026-12-07.md) ✎ — Moved xeus-r toward cpp11, fixed UTF-8 handling, and sketched shi's C++20 API.
+- [08](2026-12-08.md) ✎ — Advanced the native R REPL, improved build tooling, and expanded shi's design.
+- [09](2026-12-09.md) ✎ — Started working with Claude and Codex as the native REPL neared merge and shi's MVP opened.
+- [10](2026-12-10.md) ✎* — Merged the native REPL and shi's MVP, moved xeus-r to Pixi, and started the journal.
+
+*Draft by Codex and Claude from the daily entries.*

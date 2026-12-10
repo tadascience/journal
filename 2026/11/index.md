@@ -33,4 +33,4 @@ Paris time.](github-volume.png)
 - [19](2026-11-19.md) — Merged the earthquake example and proposed iframe rendering for HTML widgets.
 - [25](2026-11-25.md) — The r-shinylive README correction closed without a merge.
 
-*Drafted by Codex from public project records.*
+*Draft by Codex from public project records.*

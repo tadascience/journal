@@ -21,8 +21,12 @@ tadascience projects and the projects we contribute to.
   details that the linked pages already hold.
 - Say who decided, when it was a decision.
 - Entries are written from the repositories' activity on GitHub. Agents
-  draft entries and overviews, and say so; Romain edits them. Records
-  have no subject; Romain's reflections are in the first person.
+  draft entries and overviews; Romain edits them. Records have no
+  subject; Romain's reflections are in the first person.
+- Each page ends with its status: "Draft by …" until Romain edits it,
+  then "Edited by Romain", with "since revised by …" if an agent has
+  changed it since. Monthly overviews mark edited days with `✎`, and
+  days revised since with `✎*`.
 
 ## Regenerating the activity graphs
 

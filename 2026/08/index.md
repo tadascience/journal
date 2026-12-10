@@ -7,4 +7,4 @@ expression API could distinguish a typed logical null from SQL NULL.
 
 - [09](2026-08-09.md) — Two DuckDB R proposals for typed logical NULL closed.
 
-*Drafted by Codex from public project records.*
+*Draft by Codex from public project records.*

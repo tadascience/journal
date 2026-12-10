@@ -19,4 +19,4 @@ Paris time.](github-volume.png)
 - [04](2026-05-04.md) — Prepared and released operators 0.2.0.
 - [25](2026-05-25.md) — The ark error-handling issue closed.
 
-*Drafted by Codex from public project records.*
+*Draft by Codex from public project records.*

@@ -11,4 +11,4 @@ merging.
 - [06](2026-01-06.md) — Fixed summary rows and PowerPoint cell merging in gt.
 - [07](2026-01-07.md) — The Momocs compatibility patch for dplyr 1.0.8 closed.
 
-*Drafted by Codex from public project records.*
+*Draft by Codex from public project records.*
