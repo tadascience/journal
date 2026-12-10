@@ -35,7 +35,8 @@ existing entry as the model for headings and level of detail.
   entries to verify milestones and current status. Preserve the author's
   reflections and priorities.
 - Describe the month's main workstreams, outcomes and changes in how
-  the author worked. Include one line per daily entry, in date order,
+  the author worked. Keep links out of the monthly overview prose.
+- Include one line per daily entry, in date order,
   with a linked two-digit day label (`01`, `02`, and so on) and a summary
   of at most 100 characters. Count the summary text separately from
   the day label.
