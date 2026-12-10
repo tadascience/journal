@@ -1,35 +1,34 @@
 # December 2026
 
-So far this month, Romain has worked on two parallel streams around R and C++.
+So far this month, I’ve worked on two parallel streams around R and C++.
 
-In xeus-r, Romain started by keeping R on the main thread and moving xeus to a
-worker thread. That laid the groundwork for the native R REPL, which merged into
-`main` on December 10. Romain introduced cpp11 first as a build dependency, then
-used it for safer R calls and object handling in the interpreter. The build and
-validation workflow was also simplified, and Pixi became the shared environment
-for development and CI.
+In xeus-r, I started by keeping R on the main thread and moving xeus to a worker
+thread. That laid the groundwork for the native R REPL, which merged into `main`
+on December 10. I introduced cpp11 first as a build dependency, then used it for
+safer R calls and object handling in the interpreter. I also simplified the
+build and validation workflow, and Pixi became the shared environment for
+development and CI.
 
 As 0.12.0 approaches, xeus-r is moving away from IRkernel and taking ownership
-of the R code it needs to run. Romain moved HTTP serving for HTML widgets into
-the widget integration, and hera is becoming a thin package for extending the
+of the R code it needs to run. I moved HTTP serving for HTML widgets into the
+widget integration, and hera is becoming a thin package for extending the
 kernel.
 
 The xeus-r work on unwind protection and object lifetimes helped shape shi, a
 header-only C++20 library for R interoperability. The 0.1.0 MVP came together
-alongside tada.shi, the separate R package that distributes its headers. Romain
-expects the split to pay off, even though it adds work to keep the repositories
+alongside tada.shi, the separate R package that distributes its headers. I
+expect the split to pay off, even though it adds work to keep the repositories
 in sync.
 
-Romain’s way of working also changed. The week started with Romain manually
-applying ChatGPT-generated code; on December 9, Romain began working directly
-with Claude and Codex. By December 10, Romain could alternate between the two
-workstreams without finding the context switching burdensome.
+I also changed how I work. I started the week manually applying
+ChatGPT-generated code, then began working directly with Claude and Codex on
+December 9. By December 10, I could alternate between the two workstreams
+without finding the context switching burdensome.
 
-On December 10, Romain also started this journal. Entries for January to
-November were rebuilt from public project records, and activity graphs now show
-Romain’s own work by workstream. Romain decided to count only the issue closures
-Romain made, so maintainers closing older issues no longer show up as Romain’s
-activity.
+This journal also started on December 10. Entries for January to November were
+rebuilt from public project records, and the activity graphs were refined to
+group repositories by workstream and to count only issue closures Romain made,
+so maintainers closing older issues no longer show up.
 
 ## Activity
 
@@ -38,9 +37,9 @@ activity.
 repository. Ribbons join consecutive days, bridging weekends without
 entries.](activity.png)
 
-![Daily GitHub pull request openings and merges, issue openings and issue
-closures Romain made, on items Romain authored in the repositories shown above,
-counted in Paris time.](github-volume.png)
+![Daily GitHub activity on Romain’s issues and pull requests: openings, merges
+and issue closures Romain made, in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 

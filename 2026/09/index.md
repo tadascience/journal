@@ -10,9 +10,9 @@ correction for r-shinylive was also proposed and remained open at month-end.
 dot marks a day with a journal entry for the repository. Ribbons join
 consecutive days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub pull request openings and merges, issue openings and issue
-closures Romain made, on items Romain authored in the repositories shown above,
-counted in Paris time.](github-volume.png)
+![Daily GitHub activity on Romain’s issues and pull requests: openings, merges
+and issue closures Romain made, in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 

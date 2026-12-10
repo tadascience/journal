@@ -20,8 +20,9 @@ tadascience projects and the projects we contribute to.
 - Record what happened (merged, opened, closed, decided), not the
   details that the linked pages already hold.
 - Say who decided, when it was a decision.
-- Entries are written from the repositories' activity on GitHub; agents
-  may draft them, and say so.
+- Entries are written from the repositories' activity on GitHub. Agents
+  draft entries and overviews, and say so; Romain edits them. Records
+  have no subject; Romain's reflections are in the first person.
 
 ## Regenerating the activity graphs
 
