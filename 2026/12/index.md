@@ -29,10 +29,6 @@ workstreams without finding the context switching burdensome.
 
 ![Project activity timeline for December 1–31, with entries through December 10. Connected dots show consecutive days of activity.](activity.png)
 
-**Green** · xeus-r and hera &nbsp; **Blue** · shi and tada.shi &nbsp; **Brown** · xeus and xeus-r-htmlwidget
-
-Blue bands mark weekdays · Lines show streaks · Recorded through Dec 10
-
 ## Daily summaries
 
 - [02](2026-12-02.md) — Opened a simpler CMake build workflow for xeus-r.
