@@ -22,3 +22,16 @@ tadascience projects and the projects we contribute to.
 - Say who decided, when it was a decision.
 - Entries are written from the repositories' activity on GitHub; agents
   may draft them, and say so.
+
+## Regenerating the activity graphs
+
+From the repository root, run `Rscript tools/plot-activity.R YYYY-MM`
+with `ggplot2` and `ggtext` installed. The script writes `activity.png`
+and `github-volume.png` in the month directory.
+
+The streak graph uses repository headings and GitHub links in the daily
+entries. The volume graph uses `github-events.csv` in the month directory,
+with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
+`issue_closed`. Enter one row per calendar day from the first of the
+month through the last day checked, including zero-count days. Use Paris
+dates and count events across the repositories shown in the streak graph.
