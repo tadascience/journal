@@ -2,24 +2,27 @@
 
 November’s public work focused on making R HTML widgets more capable in
 JupyterLab. The R interface gained a shorter `send()` method, class
-documentation and support for multiple callbacks on the same event.
-Paired changes in xeus-r and xeus-r-htmlwidget added HTTP dependency
-loading so widget assets could resolve relative URLs.
+documentation and support for multiple callbacks on the same event. Paired
+changes in xeus-r and xeus-r-htmlwidget added HTTP dependency loading so widget
+assets could resolve relative URLs.
 
-Shiny input binding support and the earthquake example exercised
-interactions between a Leaflet map and a DT table. The month ended
-with the iframe rendering proposal still open. The proposal gave each widget
-output its own document while keeping inputs and custom messages on
-the existing kernel comm.
+Shiny input binding support and the earthquake example exercised interactions
+between a Leaflet map and a DT table. The month ended with the iframe rendering
+proposal still open. The proposal gave each widget output its own document while
+keeping inputs and custom messages on the existing kernel comm.
 
-A September contribution to r-shinylive also reached a conclusion in
-November when the README correction closed without merging.
+A September contribution to r-shinylive also reached a conclusion in November
+when the README correction closed without merging.
 
 ## Activity
 
-![Journal activity by repository for November 1–30. Connected dots show consecutive days with entries for the same repository.](activity.png)
+![Journal activity by repository in November 2026, coloured by workstream. A dot
+marks a day with a journal entry for the repository. Ribbons join consecutive
+days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
+![Daily GitHub pull request openings and merges, issue openings and issue
+closures I made, on items I authored in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 

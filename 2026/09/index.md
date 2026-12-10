@@ -1,12 +1,18 @@
 # September 2026
 
-September’s work included a small Shiny WebAssembly template using Lucent and GitHub Pages. The example was pared down to demonstrate reticulate. A README correction for r-shinylive was also proposed and remained open at month-end.
+September’s work included a small Shiny WebAssembly template using Lucent and
+GitHub Pages. The example was pared down to demonstrate reticulate. A README
+correction for r-shinylive was also proposed and remained open at month-end.
 
 ## Activity
 
-![Journal activity by repository in September 2026. Dots mark dated journal entries and lines join consecutive days for the same repository.](activity.png)
+![Journal activity by repository in September 2026, coloured by workstream. A
+dot marks a day with a journal entry for the repository. Ribbons join
+consecutive days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
+![Daily GitHub pull request openings and merges, issue openings and issue
+closures I made, on items I authored in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 

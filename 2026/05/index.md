@@ -1,12 +1,18 @@
 # May 2026
 
-The operators package was prepared for CRAN with roxygen2 documentation and a NEWS file. Version 0.2.0 appeared in the CRAN source mirror on May 4. An older ark issue about the runtime’s error type also closed.
+The operators package was prepared for CRAN with roxygen2 documentation and a
+NEWS file. Version 0.2.0 appeared in the CRAN source mirror on May 4. An older
+ark issue about the runtime’s error type was also closed by a maintainer.
 
 ## Activity
 
-![Journal activity by repository in May 2026. Dots mark dated journal entries and lines join consecutive days for the same repository.](activity.png)
+![Journal activity by repository in May 2026, coloured by workstream. A dot
+marks a day with a journal entry for the repository. Ribbons join consecutive
+days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
+![Daily GitHub pull request openings and merges, issue openings and issue
+closures I made, on items I authored in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 

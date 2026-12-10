@@ -2,34 +2,39 @@
 
 So far this month, I’ve worked on two parallel streams around R and C++.
 
-In xeus-r, I started by keeping R on the main thread and moving xeus to
-a worker thread. That laid the groundwork for the native R REPL, which
-merged into `main` on December 10. I introduced cpp11 first as a build
-dependency, then used it for safer R calls and object handling in the
-interpreter. I also simplified the build and validation workflow, and
-Pixi became the shared environment for development and CI.
+In xeus-r, I started by keeping R on the main thread and moving xeus to a worker
+thread. That laid the groundwork for the native R REPL, which merged into `main`
+on December 10. I introduced cpp11 first as a build dependency, then used it for
+safer R calls and object handling in the interpreter. I also simplified the
+build and validation workflow, and Pixi became the shared environment for
+development and CI.
 
-As 0.12.0 approaches, xeus-r is moving away from IRkernel and taking
-ownership of the R code it needs to run. I moved HTTP serving for HTML
-widgets into the widget integration, and hera is becoming a thin package
-for extending the kernel.
+As 0.12.0 approaches, xeus-r is moving away from IRkernel and taking ownership
+of the R code it needs to run. I moved HTTP serving for HTML widgets into the
+widget integration, and hera is becoming a thin package for extending the
+kernel.
 
-The xeus-r work on unwind protection and object lifetimes helped shape
-shi, a header-only C++20 library for R interoperability. The 0.1.0 MVP
-came together alongside tada.shi, the
-separate R package that distributes its headers. I expect the split to
-pay off, even though it adds work to keep the repositories in sync.
+The xeus-r work on unwind protection and object lifetimes helped shape shi, a
+header-only C++20 library for R interoperability. The 0.1.0 MVP came together
+alongside tada.shi, the separate R package that distributes its headers. I
+expect the split to pay off, even though it adds work to keep the repositories
+in sync.
 
 I also changed how I work. I started the week manually applying
-ChatGPT-generated code, then began working directly with Claude and
-Codex on December 9. By December 10, I could alternate between the two
-workstreams without finding the context switching burdensome.
+ChatGPT-generated code, then began working directly with Claude and Codex on
+December 9. By December 10, I could alternate between the two workstreams
+without finding the context switching burdensome.
 
 ## Activity
 
-![Project activity timeline for December 1–31, with entries through December 10. Connected dots show consecutive days of activity.](activity.png)
+![Journal activity by repository in December 2026 with entries through December
+10, coloured by workstream. A dot marks a day with a journal entry for the
+repository. Ribbons join consecutive days, bridging weekends without
+entries.](activity.png)
 
-![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
+![Daily GitHub pull request openings and merges, issue openings and issue
+closures I made, on items I authored in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 

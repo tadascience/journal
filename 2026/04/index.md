@@ -1,6 +1,6 @@
 # April 2026
 
-An older xeus-r issue about console paging closed in April.
+An older xeus-r issue about console paging was closed by a maintainer in April.
 
 ## Daily summaries
 

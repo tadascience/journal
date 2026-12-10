@@ -1,14 +1,23 @@
 # October 2026
 
-October moved R HTML widgets from an initial xeus-r MIME and comm integration to a dedicated jupyter.htmlwidgets package and JupyterLab renderer. The work progressed from static rendering and dependency discovery to Shiny-compatible inputs, R callbacks and an example notebook.
+October moved R HTML widgets from an initial xeus-r MIME and comm integration to
+a dedicated jupyter.htmlwidgets package and JupyterLab renderer. The work
+progressed from static rendering and dependency discovery to Shiny-compatible
+inputs, R callbacks and an example notebook.
 
-Follow-up changes fixed comm registration and closure, tracked active views and added broadcast messaging. The Binder example for Leaflet remained open at month-end.
+Follow-up changes fixed comm registration and closure, tracked active views and
+added broadcast messaging. The Binder example for Leaflet remained open at
+month-end.
 
 ## Activity
 
-![Journal activity by repository in October 2026. Dots mark dated journal entries and lines join consecutive days for the same repository.](activity.png)
+![Journal activity by repository in October 2026, coloured by workstream. A dot
+marks a day with a journal entry for the repository. Ribbons join consecutive
+days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub pull request openings and merges and issue openings and closures on items I authored in the repositories shown above, counted in Paris time.](github-volume.png)
+![Daily GitHub pull request openings and merges, issue openings and issue
+closures I made, on items I authored in the repositories shown above, counted in
+Paris time.](github-volume.png)
 
 ## Daily summaries
 
