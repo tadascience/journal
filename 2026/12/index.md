@@ -27,16 +27,9 @@ workstreams without finding the context switching burdensome.
 
 ## Activity
 
-■ Public-facing work recorded in the journal.
+![Project activity timeline for December 1–31, with entries through December 10. Connected dots show consecutive days of activity.](activity.png)
 
-| Project | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| xeus-r |  | ■ | ■ | ■ | ■ |  | ■ | ■ | ■ | ■ |
-| hera |  |  |  |  |  |  |  |  |  | ■ |
-| shi |  |  |  |  | ■ |  | ■ | ■ | ■ | ■ |
-| tada.shi |  |  |  |  |  |  |  |  | ■ | ■ |
-| xeus |  |  | ■ |  |  |  |  | ■ | ■ |  |
-| xeus-r-htmlwidget |  |  | ■ |  |  |  |  |  |  |  |
+Blue bands highlight weekdays and grey bands mark weekends. Connected dots show streaks. The dashed line marks where journal coverage ends on December 10.
 
 ## Daily summaries
 
