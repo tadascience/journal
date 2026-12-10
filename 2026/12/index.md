@@ -27,7 +27,7 @@ workstreams without finding the context switching burdensome.
 
 ## Activity
 
-**GitHub activity across the projects below through Dec 10** · **100** PRs merged · **114** PRs opened · **84** issues opened · **29** issues closed
+![Daily GitHub activity across the six charted repositories through December 10, Paris time. The pull request chart shows 114 opened and 100 merged. The issue chart shows 84 opened and 29 closed.](github-volume.png)
 
 ![Project activity timeline for December 1–31, with entries through December 10. Connected dots show consecutive days of activity.](activity.png)
 
