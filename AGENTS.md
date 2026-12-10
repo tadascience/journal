@@ -26,3 +26,13 @@ existing entry as the model for headings and level of detail.
 - Check that counts match the activity for the date and that each issue
   or pull request link points to the right repository and item. Check
   that the final open-work section reflects the same date.
+
+## Writing a monthly overview
+
+- Read the author's daily summaries for the month and use the detailed
+  entries to verify milestones and current status. Preserve the author's
+  reflections and priorities.
+- Describe the month's main workstreams, outcomes and changes in how
+  the author worked. Link to the daily entries for issue and pull
+  request detail.
+- For a month in progress, state which days the draft covers.

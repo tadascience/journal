@@ -1,15 +1,17 @@
 # Journal
 
-Daily record of work across tadascience projects and the projects we
-contribute to, with links to the issues and pull requests.
+Daily entries and monthly overviews of public-facing work across
+tadascience projects and the projects we contribute to.
 
-Private: entries may mention plans and decisions not yet public.
+This repository is private.
 
 ## Layout
 
-- One file per day: `YYYY/YYYY-MM-DD.md`.
-- Each entry groups work by repository, then by theme, and ends with
+- Daily entries live at `YYYY/MM/YYYY-MM-DD.md`.
+- Each daily entry groups work by repository, then by theme, and ends with
   what is still open.
+- Monthly overviews live at `YYYY/MM/YYYY-MM.md` and summarise the main
+  workstreams and outcomes, with links to the daily entries.
 
 ## Conventions
 
