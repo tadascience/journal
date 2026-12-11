@@ -61,6 +61,17 @@ existing entry as the model for headings and level of detail.
   throughout the month. The author reviews and edits the index at
   month-end.
 
+## Writing a quarterly overview
+
+- Keep the quarterly overview in `YYYY/Qn/index.md`, and regenerate its
+  graphs with `Rscript tools/plot-activity.R YYYY-Qn` after the yearly
+  CSV files are updated.
+- Build it from the monthly overviews, checking milestones and the
+  open work at the coverage date against the daily entries. Follow the
+  monthly overview rules for prose, links and the author's reflections.
+- End with "Monthly summaries": one line per month, linked by month
+  name, with a summary of at most 100 characters.
+
 ## Counting GitHub activity
 
 - Count pull request openings and merges and issue openings and

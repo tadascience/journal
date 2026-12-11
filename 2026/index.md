@@ -60,6 +60,10 @@ from public project records, and the graphs below were refined to show only
 Romain’s own work: issue closures count only when Romain made them, and
 repositories are grouped by workstream.
 
+## Quarters
+
+- [Q4](Q4/index.md) — R HTML widgets, then the xeus-r kernel and shi, through December 10.
+
 ## Activity
 
 The annual graphs group activity into Monday-start weeks. The first and last
