@@ -26,12 +26,14 @@ existing entry as the model for headings and level of detail.
 - Agents draft; Romain edits. Never write as I.
 - End each page with its status line:
   - `*Draft by <agents> from <sources>.*` until Romain edits it.
-  - `*Drafted by <agents>; edited by Romain.*` once Romain says it is
-    edited. Leave out "Drafted by" when the drafter is unknown.
+  - `*Drafted by <agents>; edited by [Romain](https://github.com/romainfrancois).*`
+    once Romain says it is edited. Leave out "Drafted by" when the
+    drafter is unknown.
   - Add `; since revised by <agent>` when an agent changes an edited
     page. Only Romain removes it, after reviewing the change.
   - Mark a page edited only when Romain says so, and never remove
     "edited by Romain".
+  - Link "Romain" to the GitHub profile in status lines only, as above.
 - Write records without a subject ("Opened…", "Merged…"), and overviews
   without one where possible. Name Romain only where a sentence needs
   someone, as in "Decision (Romain): …" or the graph descriptions.
