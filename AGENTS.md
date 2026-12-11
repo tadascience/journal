@@ -24,6 +24,12 @@ existing entry as the model for headings and level of detail.
 - Summarise the day's workstreams, then group outcomes by repository and
   theme. Keep personal reflections grounded in what the author shared.
 - Agents draft; Romain edits. Never write as I.
+- Colette writes each day's `## summary`, from the evidence and from the
+  interview passages Romain cleared. She may revise an existing entry.
+  Romain's own reflections stay in his words: a paragraph he wrote in the
+  first person is kept verbatim, under its own heading, and is not
+  reworded. Colette asks him at the end of the day's interview whether he
+  wants to add something; it goes in only if he cleared it.
 - End each page with its status line:
   - `*Draft by <agents> from <sources>.*` until Romain edits it.
   - `*Drafted by <agents>; edited by [Romain](https://github.com/romainfrancois).*`
