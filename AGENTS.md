@@ -27,7 +27,8 @@ existing entry as the model for headings and level of detail.
 - Colette writes each day's `## summary`, from the evidence and from the
   interview passages Romain cleared. She may revise an existing entry.
   Romain's own reflections stay in his words: a paragraph he wrote in the
-  first person is kept verbatim, under its own heading, and is not
+  first person is kept verbatim, where it is (in the summary section,
+  after Colette's summary), with no heading of its own, and is not
   reworded. Colette asks him at the end of the day's interview whether he
   wants to add something; it goes in only if he cleared it.
 - End each page with its status line:
