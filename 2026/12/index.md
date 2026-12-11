@@ -33,7 +33,7 @@ so maintainers closing older issues no longer show up.
 ## Activity
 
 ![Journal activity by repository in December 2026 with entries through December
-10, coloured by workstream. A dot marks a day with a journal entry for the
+11, coloured by workstream. A dot marks a day with a journal entry for the
 repository. Ribbons join consecutive days, bridging weekends without
 entries.](activity.png)
 
@@ -53,5 +53,6 @@ Paris time.](github-volume.png)
 - [08](2026-12-08.md) ✎ — Advanced the native R REPL, improved build tooling, and expanded shi's design.
 - [09](2026-12-09.md) ✎ — Started working with Claude and Codex as the native REPL neared merge and shi's MVP opened.
 - [10](2026-12-10.md) ✎* — Merged the native REPL and shi's MVP, moved xeus-r to Pixi, and started the journal.
+- [11](2026-12-11.md) — Set up René and Colette as team members and merged Letterboxd import in lumiere.
 
 *Draft by Codex and Claude from the daily entries.*

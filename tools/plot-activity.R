@@ -69,7 +69,12 @@ entries <- entries[include]
 links <- unlist(lapply(entries, function(lines) {
   regmatches(lines, gregexpr("https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/", lines))
 }), use.names = FALSE)
-repos <- unique(sub("^https://github[.]com/(.*)/$", "\\1", links))
+# Repositories that moved: older links and CSV rows use the former name.
+renamed <- c("romainfrancois/xeus-r-htmlwidget" = "tadascience/xeus-r-htmlwidget")
+canonical <- function(repo) {
+  ifelse(repo %in% names(renamed), unname(renamed[repo]), repo)
+}
+repos <- unique(canonical(sub("^https://github[.]com/(.*)/$", "\\1", links)))
 repo_names <- basename(repos)
 activity <- do.call(rbind, Map(function(path, lines) {
   headings <- sub("^## ", "", grep("^## ", lines, value = TRUE))
@@ -95,7 +100,7 @@ workstreams <- c(
   "jupyter-xeus/xeus-r" = "R kernel", "tadascience/hera" = "R kernel",
   "tadascience/shi" = "shi", "tadascience/tada.shi" = "shi",
   "jupyter-xeus/xeus" = "xeus and widgets",
-  "romainfrancois/xeus-r-htmlwidget" = "xeus and widgets"
+  "tadascience/xeus-r-htmlwidget" = "xeus and widgets"
 )
 workstream_colors <- c("R kernel" = "#036853", "shi" = "#315CB2",
                        "xeus and widgets" = "#8A4A22", "Other" = "#98A2AD")
@@ -107,6 +112,7 @@ first_active <- tapply(activity$day, activity$repo, min)[projects]
 projects <- projects[order(workstream_of(projects), first_active, tolower(projects))]
 if (weekly) {
   repo_events <- read.csv(file.path(data_folder, "github-events-by-repo.csv"))
+  repo_events$repo <- canonical(repo_events$repo)
   repo_events$day <- repo_events$day - day_offset
   repo_events <- repo_events[repo_events$day >= 1 & repo_events$day <= nrow(calendar), ]
   if (!all(c("day", "repo", "events", "commits") %in% names(repo_events)) ||
