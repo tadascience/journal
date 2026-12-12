@@ -53,7 +53,7 @@ Paris time.](github-volume.png)
 - [08](2026-12-08.md) ✎ — Advanced the native R REPL, improved build tooling, and expanded shi's design.
 - [09](2026-12-09.md) ✎ — Started working with Claude and Codex as the native REPL neared merge and shi's MVP opened.
 - [10](2026-12-10.md) ✎* — Merged the native REPL and shi's MVP, moved xeus-r to Pixi, and started the journal.
-- [11](2026-12-11.md) ✎ — Set up René and Colette as team members and merged Letterboxd import in lumiere.
+- [11](2026-12-11.md) ✎* — Set up René and Colette as team members and merged Letterboxd import in lumiere.
 - [12](2026-12-12.md) — Tidied xeus-r's Pixi workflow, proposed Marcel, and began setting minimum R versions.
 
 *Draft by Codex and Claude from the daily entries.*
