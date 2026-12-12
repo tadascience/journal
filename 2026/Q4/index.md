@@ -58,10 +58,10 @@ rebuilt from public project records.
 
 The quarterly graphs group activity into Monday-start weeks. The first week
 starts on Thursday, October 1, and the last shown is the week of December 7,
-through December 10.
+through December 12.
 
 ![Journal activity by repository in the fourth quarter of 2026 through December
-10. Dots mark weeks with at least one dated entry with activity counted by the
+12. Dots mark weeks with at least one dated entry with activity counted by the
 graph. Dot size counts activity on Romain’s issues and pull requests (openings,
 merges and Romain’s own issue closures), plus one point for any public
 non-merge commits by Romain in that repository that week. Colours mark
