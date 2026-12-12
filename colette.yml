@@ -1,0 +1,29 @@
+title: tada.science journal
+organisation: tada.science
+author:
+  github: romainfrancois
+  name: Romain François
+  short_name: Romain
+timezone: Europe/Paris
+sources:
+  repos:
+    - jupyter-xeus/xeus-r
+    - jupyter-xeus/xeus
+    - tadascience/*
+    - romainfrancois/xeus-r-htmlwidget
+  # Repositories that moved: older links and rows use the former name.
+  renamed:
+    romainfrancois/xeus-r-htmlwidget: tadascience/xeus-r-htmlwidget
+graphs:
+  workstreams:
+    - name: R kernel
+      colour: "#036853"
+      repos: [jupyter-xeus/xeus-r, tadascience/hera]
+    - name: shi
+      colour: "#315CB2"
+      repos: [tadascience/shi, tadascience/tada.shi]
+    - name: xeus and widgets
+      colour: "#8A4A22"
+      repos: [jupyter-xeus/xeus, tadascience/xeus-r-htmlwidget]
+  # Tints of the tada.science pink accent (#E99AB9): past, past weekend, future, future weekend.
+  bands: ["#FAE7EE", "#FDF6F9", "#FDF8FA", "#FEFCFD"]
