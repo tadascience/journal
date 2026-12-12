@@ -67,9 +67,9 @@ repositories are grouped by workstream.
 ## Activity
 
 The annual graphs group activity into Monday-start weeks. The first and last
-weeks show only the days within the January 1 to December 10 coverage period.
+weeks show only the days within the January 1 to December 12 coverage period.
 
-![Journal activity by repository in 2026 through December 10. Dots mark weeks
+![Journal activity by repository in 2026 through December 12. Dots mark weeks
 with at least one dated entry with activity counted by the graph. Dot size
 counts activity on Romain’s issues and pull requests (openings, merges and
 Romain’s own issue closures), plus one point for any public non-merge commits by

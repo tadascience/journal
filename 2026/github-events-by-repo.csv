@@ -50,9 +50,9 @@ day,repo,events,commits
 344,tadascience/tada.shi,24,26
 344,tadascience/journal,0,22
 345,jupyter-xeus/xeus-r,4,2
-345,tadascience/colette,13,16
+345,tadascience/colette,14,17
 345,tadascience/hera,1,0
-345,tadascience/journal,3,5
+345,tadascience/journal,6,12
 345,tadascience/jupyter.widgets.base,4,2
 345,tadascience/jupyter.widgets.controls,4,2
 345,tadascience/jupyter.widgets.generate,4,2
@@ -63,3 +63,11 @@ day,repo,events,commits
 345,tadascience/tadascience.github.io,11,2
 345,tadascience/team,22,23
 345,tadascience/xeus-r-htmlwidget,7,4
+346,jupyter-xeus/xeus-r,9,4
+346,tadascience/colette,2,0
+346,tadascience/hera,2,0
+346,tadascience/rene,4,0
+346,tadascience/shi,1,0
+346,tadascience/tada.shi,3,2
+346,tadascience/tadascience.github.io,1,0
+346,tadascience/team,2,0
