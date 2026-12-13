@@ -32,14 +32,14 @@ tadascience projects and the projects we contribute to.
   changed it since. Monthly overviews mark edited days with `✎`, and
   days revised since with `✎*`.
 
-## Regenerating the activity graphs
+## Regenerating the activity graph
 
 From the repository root, run `Rscript tools/plot-activity.R YYYY-MM`
 with `ggplot2` and `ggtext` installed. The script writes `activity.png`
-and `github-volume.png` in the month directory.
+in the month directory.
 
 For a year, run `Rscript tools/plot-activity.R YYYY`. The script reads
-daily entries from the month directories and writes both graphs in the
+daily entries from the month directories and writes the graph in the
 year directory, grouped into Monday-start weeks. Keep the yearly
 `github-events.csv` there and number its days from January 1 through the
 coverage date. The first and last weeks can be partial.
@@ -53,7 +53,7 @@ repository had any qualifying commits that week.
 
 For a quarter, run `Rscript tools/plot-activity.R YYYY-Qn`. The script
 reads the yearly CSV files and the quarter's daily entries, and writes
-both graphs in `YYYY/Qn/` with the same weekly view as the year. The
+the graph in `YYYY/Qn/` with the same weekly view as the year. The
 first week starts on the quarter's first day.
 
 The streak graph colours repositories by workstream, as set in
@@ -63,8 +63,8 @@ repository has an entry. A monthly ribbon bridges a weekend without an
 entry.
 
 The streak graph uses repository headings and GitHub links in the daily
-entries. The volume graph uses `github-events.csv` in the month directory,
-with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
+entries. `github-events.csv`, in the month directory, says up to which day
+the activity was checked, with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
 `issue_closed`. Enter one row per calendar day from
 the first of the month through the last day checked, including zero-count
 days. Use Paris dates and count events on issues and pull requests

@@ -77,8 +77,4 @@ Romain in that repository that week. Colours mark workstreams, with one-off
 repositories in grey. Shaded ribbons join consecutive active weeks for the same
 repository.](activity.png)
 
-![Weekly GitHub activity on Romain’s issues and pull requests: openings, merges
-and issue closures Romain made, in the repositories shown above. Weeks start on
-Monday in Paris time.](github-volume.png)
-
 *Draft by Codex and Claude from the monthly journal entries.*
