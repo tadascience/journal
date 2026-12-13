@@ -60,9 +60,11 @@ from public project records, and the graphs below were refined to show only
 Romain’s own work: issue closures count only when Romain made them, and
 repositories are grouped by workstream.
 
-## Quarters
+## Monthly summaries
 
-- [Q4](Q4/index.md) — R HTML widgets, then the xeus-r kernel and shi, through December 10.
+- [October](10/index.md) — R HTML widgets moved from a xeus-r integration to their own package and renderer.
+- [November](11/index.md) — Widgets gained HTTP dependency loading, Shiny inputs and an example notebook.
+- [December](12/index.md) — Native R REPL and shi 0.1.0 MVP merged; Claude and Codex joined the work.
 
 ## Activity
 

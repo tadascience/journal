@@ -5,30 +5,24 @@ author <- "Romain"
 invisible(Sys.setlocale("LC_TIME", "C"))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L || !grepl("^[0-9]{4}(-(0[1-9]|1[0-2]|Q[1-4]))?$", args)) {
-  stop("Usage: Rscript tools/plot-activity.R YYYY[-MM|-Qn]", call. = FALSE)
+if (length(args) != 1L || !grepl("^[0-9]{4}(-(0[1-9]|1[0-2]))?$", args)) {
+  stop("Usage: Rscript tools/plot-activity.R YYYY[-MM]", call. = FALSE)
 }
 
 period <- args[[1]]
 year <- substr(period, 1, 4)
-quarterly <- grepl("Q", period, fixed = TRUE)
 annual <- nchar(period) == 4L
-# Years and quarters are drawn in Monday-start weeks, from the yearly data.
-weekly <- annual || quarterly
+# A year is drawn in Monday-start weeks, from the yearly data.
+weekly <- annual
 suffix <- substr(period, 6, 7)
 folder <- if (annual) year else file.path(year, suffix)
 data_folder <- if (weekly) year else folder
-first_month <- if (annual) 1L else if (quarterly) {
-  3L * as.integer(substr(suffix, 2, 2)) - 2L
-} else as.integer(suffix)
+first_month <- if (annual) 1L else as.integer(suffix)
 first_day <- as.Date(sprintf("%s-%02d-01", year, first_month))
-next_period <- seq(first_day, by = if (annual) "year" else if (quarterly) "3 months" else "month",
-                   length.out = 2L)[2]
+next_period <- seq(first_day, by = if (annual) "year" else "month", length.out = 2L)[2]
 dates <- seq(first_day, next_period - 1, by = "day")
 calendar <- data.frame(day = seq_along(dates), weekday = as.POSIXlt(dates)$wday)
 last_edge <- nrow(calendar) + 0.5
-# Day numbers in a quarter count from its first day; the yearly data count from January 1.
-day_offset <- if (quarterly) as.integer(first_day - as.Date(paste0(year, "-01-01"))) else 0L
 data_days <- if (weekly) {
   as.integer(as.Date(paste0(year, "-12-31")) - as.Date(paste0(year, "-01-01"))) + 1L
 } else nrow(calendar)
@@ -48,7 +42,6 @@ if (!is.numeric(values) || any(!is.finite(values)) ||
        call. = FALSE)
 }
 counts <- counts[order(counts$day), ]
-counts$day <- counts$day - day_offset
 counts <- counts[counts$day >= 1 & counts$day <= nrow(calendar), ]
 if (!nrow(counts)) {
   stop("github-events.csv does not reach ", first_day, ".", call. = FALSE)
@@ -113,7 +106,6 @@ projects <- projects[order(workstream_of(projects), first_active, tolower(projec
 if (weekly) {
   repo_events <- read.csv(file.path(data_folder, "github-events-by-repo.csv"))
   repo_events$repo <- canonical(repo_events$repo)
-  repo_events$day <- repo_events$day - day_offset
   repo_events <- repo_events[repo_events$day >= 1 & repo_events$day <= nrow(calendar), ]
   if (!all(c("day", "repo", "events", "commits") %in% names(repo_events)) ||
       anyNA(repo_events) || any(!repo_events$repo %in% projects) ||
