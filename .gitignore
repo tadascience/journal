@@ -1,0 +1,5 @@
+/.quarto/
+/_site/
+/_website/sidebar.yml
+
+**/*.quarto_ipynb
