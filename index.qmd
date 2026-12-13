@@ -1,11 +1,23 @@
 ---
 title: "tada.science journal"
+subtitle: "What we build in the open, day by day: what happened, why, and what is still open."
+page-layout: full
+toc: false
+from: markdown
 listing:
-  contents: "[0-9]*/[0-9]*/[0-9]*-[0-9]*-[0-9]*.*md"
+  contents:
+    - "[0-9]*/[0-9]*/[0-9]*-[0-9]*-[0-9]*.*md"
+    # As in _quarto.yml.
+    - "!2026/0[1-9]/**"
   type: default
   # The files are named after their day.
   sort: "filename desc"
   fields: [title, description]
-  page-size: 20
+  page-size: 7
   feed: true
 ---
+
+<!-- _website/pages.lua writes what comes here. The list of days is below it. -->
+
+::: {#journal-front}
+:::

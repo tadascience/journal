@@ -1,5 +1,7 @@
 /.quarto/
 /_site/
 /_website/sidebar.yml
+/_website/front.md
+/_website/pages.txt
 
 **/*.quarto_ipynb

@@ -11,7 +11,10 @@ project:
     - index.qmd
     - "[0-9]*/**/*.md"
     - "[0-9]*/**/*.qmd"
-  pre-render: _website/sidebar.lua
+    # The website starts in October 2026. The overview of the year tells what came before too.
+    - "!2026/0[1-9]/**"
+    - "!2026/index.md"
+  pre-render: _website/pages.lua
   post-render: _website/feed.lua
 
 metadata-files:
@@ -47,8 +50,8 @@ format:
     css: _website/style.css
     toc: true
 
-# The pages are read as they are on GitHub, where a list needs no blank line before it.
-from: markdown+lists_without_preceding_blankline+autolink_bare_uris
+# The pages are read as GitHub reads them: a list needs no blank line before it, and a line that starts with a date is not one.
+from: commonmark_x+autolink_bare_uris
 filters:
   - at: pre-ast
     path: _website/title.lua
