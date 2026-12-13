@@ -70,10 +70,10 @@ existing entry as the model for headings and level of detail.
   throughout the month. The author reviews and edits the index at
   month-end.
 
-## Writing a quarterly overview
+## Writing a yearly overview
 
-- Keep the quarterly overview in `YYYY/Qn/index.md`, and regenerate its
-  graph with `Rscript tools/plot-activity.R YYYY-Qn` after the yearly
+- Keep the yearly overview in `YYYY/index.md`, and regenerate its
+  graph with `Rscript tools/plot-activity.R YYYY` after the yearly
   CSV files are updated.
 - Build it from the monthly overviews, checking milestones and the
   open work at the coverage date against the daily entries. Follow the
