@@ -41,9 +41,9 @@ existing entry as the model for headings and level of detail.
   - Mark a page edited only when Romain says so, and never remove
     "edited by Romain".
   - Link "Romain" to the GitHub profile in status lines only, as above.
-- Write records without a subject ("Opened…", "Merged…"), and overviews
-  without one where possible. Name Romain only where a sentence needs
-  someone, as in "Decision (Romain): …" or the graph descriptions.
+- Say who did what, by name, in records and overviews: "Romain merged…",
+  "René reviewed…". Say whose words a quotation is. Entries written
+  before 13 December 2026 have records without a subject.
 - Romain's own reflections stay in the first person and in Romain's
   words: do not reword them. Keep "we" when it means the team.
 - Check that counts match the activity for the date and that each issue
