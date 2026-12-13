@@ -1,5 +1,6 @@
 title: tada.science journal
 organisation: tada.science
+visibility: public
 author:
   github: romainfrancois
   name: Romain François
