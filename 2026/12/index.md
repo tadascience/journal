@@ -37,10 +37,6 @@ so maintainers closing older issues no longer show up.
 repository. Ribbons join consecutive days, bridging weekends without
 entries.](activity.png)
 
-![Daily GitHub activity on Romain’s issues and pull requests: openings, merges
-and issue closures Romain made, in the repositories shown above, counted in
-Paris time.](github-volume.png)
-
 ## Daily summaries
 
 ✎ edited by Romain; ✎* edited, then revised by an agent.

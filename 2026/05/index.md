@@ -10,10 +10,6 @@ ark issue about the runtime’s error type was also closed by a maintainer.
 marks a day with a journal entry for the repository. Ribbons join consecutive
 days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub activity on Romain’s issues and pull requests: openings, merges
-and issue closures Romain made, in the repositories shown above, counted in
-Paris time.](github-volume.png)
-
 ## Daily summaries
 
 - [04](2026-05-04.md) — Prepared and released operators 0.2.0.

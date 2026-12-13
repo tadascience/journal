@@ -15,10 +15,6 @@ month-end.
 marks a day with a journal entry for the repository. Ribbons join consecutive
 days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub activity on Romain’s issues and pull requests: openings, merges
-and issue closures Romain made, in the repositories shown above, counted in
-Paris time.](github-volume.png)
-
 ## Daily summaries
 
 - [12](2026-10-12.md) — Started the Jupyter HTML widget renderer and opened the kernel integration.

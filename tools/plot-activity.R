@@ -259,26 +259,9 @@ if (weekly) {
                shape = 21, size = 3.2, colour = "white", stroke = 0.45)
 }
 
-ticks <- unique(round(pretty(c(0, max(1, counts$events)), n = 4)))
-volume_limits <- c(-0.02 * max(ticks), max(ticks))
-volume_plot <- activity_panel(volume_limits[1], volume_limits[2], ticks, "bottom") +
-  geom_line(data = counts[rep(nrow(counts) > 1, nrow(counts)), ],
-            aes(day, events), colour = "#315CB2", linewidth = 0.85) +
-  geom_point(data = counts, aes(day, events), shape = 21, fill = "#315CB2",
-             colour = "white", stroke = 0.38, size = 2.4) +
-  scale_y_continuous(breaks = ticks, limits = volume_limits, expand = expansion(0)) +
-  labs(title = if (weekly) paste0("Weekly activity on ", author, "’s GitHub issues and PRs")
-       else paste0("Daily activity on ", author, "’s GitHub issues and PRs"))
-
 grDevices::pdf(NULL)
 streak_graph <- ggplotGrob(streak_plot)
-volume_graph <- ggplotGrob(volume_plot)
 grDevices::dev.off()
-widths <- grid::unit.pmax(streak_graph$widths, volume_graph$widths)
-streak_graph$widths <- widths
-volume_graph$widths <- widths
 ggsave(file.path(folder, "activity.png"), streak_graph, width = 12.7,
        height = 0.65 + length(projects) * 0.317 + if (weekly) 1.05 else 0.55,
        dpi = 170, bg = "white")
-ggsave(file.path(folder, "github-volume.png"), volume_graph, width = 12.7,
-       height = 2.35, dpi = 170, bg = "white")

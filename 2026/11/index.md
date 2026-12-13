@@ -20,10 +20,6 @@ when the README correction closed without merging.
 marks a day with a journal entry for the repository. Ribbons join consecutive
 days, bridging weekends without entries.](activity.png)
 
-![Daily GitHub activity on Romain’s issues and pull requests: openings, merges
-and issue closures Romain made, in the repositories shown above, counted in
-Paris time.](github-volume.png)
-
 ## Daily summaries
 
 - [03](2026-11-03.md) — Simplified widget messaging, documented the R classes, and added multiple callbacks.

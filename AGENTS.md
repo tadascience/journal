@@ -73,7 +73,7 @@ existing entry as the model for headings and level of detail.
 ## Writing a quarterly overview
 
 - Keep the quarterly overview in `YYYY/Qn/index.md`, and regenerate its
-  graphs with `Rscript tools/plot-activity.R YYYY-Qn` after the yearly
+  graph with `Rscript tools/plot-activity.R YYYY-Qn` after the yearly
   CSV files are updated.
 - Build it from the monthly overviews, checking milestones and the
   open work at the coverage date against the daily entries. Follow the
