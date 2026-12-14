@@ -35,3 +35,5 @@ graphs:
       repos: [tadascience/colette, tadascience/rene, tadascience/team, tadascience/skills]
   # Tints of the tada.science pink accent (#E99AB9): past, past weekend, future, future weekend.
   bands: ["#FAE7EE", "#FDF6F9", "#FDF8FA", "#FEFCFD"]
+  # The graph of each day is published next to its entry.
+  days: true

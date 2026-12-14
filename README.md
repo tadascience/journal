@@ -43,6 +43,11 @@ and merged, issues opened, and commits, up to the last day of
 a day after its summary. Workstreams and their colours are in
 `colette.yml`.
 
+[Colette](https://github.com/tadascience/colette) draws the same graphs
+when the journal is published from the application: the month from the
+CSV files, and the days that are published. The script is for drawing
+earlier ones again.
+
 For a year, run `Rscript tools/plot-activity.R YYYY`. The script reads
 daily entries from the month directories and writes the graph in the
 year directory, grouped into Monday-start weeks. Keep the yearly
