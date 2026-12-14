@@ -71,12 +71,9 @@ repositories are grouped by workstream.
 The annual graphs group activity into Monday-start weeks. The first and last
 weeks show only the days within the January 1 to December 12 coverage period.
 
-![Journal activity by repository in 2026 through December 12. Dots mark weeks
-with at least one dated entry with activity counted by the graph. Dot size
-counts activity on Romain’s issues and pull requests (openings, merges and
-Romain’s own issue closures), plus one point for any public non-merge commits by
-Romain in that repository that week. Colours mark workstreams, with one-off
-repositories in grey. Shaded ribbons join consecutive active weeks for the same
-repository.](activity.png)
+![Public GitHub activity by repository in 2026 through December 13, coloured by
+workstream, with one-off repositories in grey. A dot marks a week with commits,
+issues or pull requests, and a darker ribbon means more of them. Ribbons join
+consecutive weeks.](activity.png)
 
 *Draft by Codex and Claude from the monthly journal entries.*
