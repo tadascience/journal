@@ -48,29 +48,22 @@ when the journal is published from the application: the month from the
 CSV files, and the days that are published. The script is for drawing
 earlier ones again.
 
-For a year, run `Rscript tools/plot-activity.R YYYY`. The script reads
-daily entries from the month directories and writes the graph in the
-year directory, grouped into Monday-start weeks. Keep the yearly
-`github-events.csv` there and number its days from January 1 through the
-coverage date. The first and last weeks can be partial.
-The year directory also holds `github-events-by-repo.csv` with
-`day`, `repo` (as `owner/name`), `events`, and `commits` columns.
-Include a row for each repository and day with events or public
+For a year, run `Rscript tools/plot-rhythm.R YYYY`. It writes
+`activity.png` in the year directory, with a dot per Monday-start week,
+from `github-events-by-repo.csv`. The first and last weeks can be partial.
+That file has `day`, `repo` (as `owner/name`), `events`, and `commits`
+columns. Include a row for each repository and day with events or public
 non-merge commits by the journal's author. Use the commit author date
 in Paris time. Issue and pull request events must add up to the daily
-totals. Weekly dot size uses the event count plus one point if the
-repository had any qualifying commits that week.
+totals of the yearly `github-events.csv`, which numbers its days from
+January 1 through the coverage date. Each event and each commit counts
+for one.
 
-The yearly streak graph colours repositories by workstream, as set in
-`tools/plot-activity.R`; other repositories are grey. Ribbons join
-consecutive weeks where a repository has an entry.
-
-The yearly streak graph uses repository headings and GitHub links in the daily
-entries. `github-events.csv`, in the month directory, says up to which day
+`github-events.csv`, in the month directory, says up to which day
 the activity was checked, with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
 `issue_closed`. Enter one row per calendar day from
 the first of the month through the last day checked, including zero-count
 days. Use Paris dates and count events on issues and pull requests
 authored by the journal's author in the repositories shown in the
-streak graph. Count an issue closure only when the author closed it,
+graph. Count an issue closure only when the author closed it,
 directly or through their own commit or pull request (see `AGENTS.md`).
