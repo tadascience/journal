@@ -90,6 +90,3 @@ existing entry as the model for headings and level of detail.
   author's issues, or someone else's fix closing it, is recorded in the
   entry but not counted. Merges of the author's pull requests count,
   whoever merges them.
-- For an entry that only records pull requests closing without merge,
-  or issues closed by someone else, add
-  `<!-- Omit from activity graphs -->` on its own line.
