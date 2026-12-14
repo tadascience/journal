@@ -16,9 +16,10 @@ when the README correction closed without merging.
 
 ## Activity
 
-![Journal activity by repository in November 2026, coloured by workstream. A dot
-marks a day with a journal entry for the repository. Ribbons join consecutive
-days, bridging weekends without entries.](activity.png)
+![Public GitHub activity by repository in November 2026, coloured by workstream. A
+dot marks a day with commits, issues or pull requests, and a darker ribbon means
+more of them. Ribbons join consecutive days, bridging
+weekends.](activity.png)
 
 ## Daily summaries
 

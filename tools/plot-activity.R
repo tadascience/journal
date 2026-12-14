@@ -5,8 +5,8 @@ author <- "Romain"
 invisible(Sys.setlocale("LC_TIME", "C"))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L || !grepl("^[0-9]{4}(-(0[1-9]|1[0-2]))?$", args)) {
-  stop("Usage: Rscript tools/plot-activity.R YYYY[-MM]", call. = FALSE)
+if (length(args) != 1L || !grepl("^[0-9]{4}$", args)) {
+  stop("Usage: Rscript tools/plot-activity.R YYYY, and tools/plot-rhythm.R for a month", call. = FALSE)
 }
 
 period <- args[[1]]

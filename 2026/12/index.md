@@ -32,10 +32,10 @@ so maintainers closing older issues no longer show up.
 
 ## Activity
 
-![Journal activity by repository in December 2026 with entries through December
-12, coloured by workstream. A dot marks a day with a journal entry for the
-repository. Ribbons join consecutive days, bridging weekends without
-entries.](activity.png)
+![Public GitHub activity by repository in December 2026, coloured by workstream. A
+dot marks a day with commits, issues or pull requests, and a darker ribbon means
+more of them. Ribbons join consecutive days, bridging
+weekends.](activity.png)
 
 ## Daily summaries
 

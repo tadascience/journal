@@ -24,6 +24,14 @@ graphs:
       repos: [tadascience/shi, tadascience/tada.shi]
     - name: xeus and widgets
       colour: "#8A4A22"
-      repos: [jupyter-xeus/xeus, tadascience/xeus-r-htmlwidget]
+      repos:
+        - jupyter-xeus/xeus
+        - tadascience/xeus-r-htmlwidget
+        - tadascience/jupyter.widgets.base
+        - tadascience/jupyter.widgets.controls
+        - tadascience/jupyter.widgets.generate
+    - name: AI team
+      colour: "#B03468"
+      repos: [tadascience/colette, tadascience/rene, tadascience/team, tadascience/skills]
   # Tints of the tada.science pink accent (#E99AB9): past, past weekend, future, future weekend.
   bands: ["#FAE7EE", "#FDF6F9", "#FDF8FA", "#FEFCFD"]
