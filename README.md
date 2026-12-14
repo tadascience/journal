@@ -34,9 +34,14 @@ tadascience projects and the projects we contribute to.
 
 ## Regenerating the activity graph
 
-From the repository root, run `Rscript tools/plot-activity.R YYYY-MM`
-with `ggplot2` and `ggtext` installed. The script writes `activity.png`
-in the month directory.
+From the repository root, run `Rscript tools/plot-rhythm.R YYYY-MM`,
+with [rhythm](https://tada.science/rhythm/), `gh` and `yaml`
+installed. It draws public GitHub activity: pull requests opened
+and merged, issues opened, and commits, up to the last day of
+`github-events.csv`. It writes `activity.png` in the month directory, and
+`YYYY-MM-DD.png` beside each daily entry. The website shows the graph of
+a day after its summary. Workstreams and their colours are in
+`colette.yml`.
 
 For a year, run `Rscript tools/plot-activity.R YYYY`. The script reads
 daily entries from the month directories and writes the graph in the
@@ -51,13 +56,11 @@ in Paris time. Issue and pull request events must add up to the daily
 totals. Weekly dot size uses the event count plus one point if the
 repository had any qualifying commits that week.
 
-The streak graph colours repositories by workstream, as set in
+The yearly streak graph colours repositories by workstream, as set in
 `tools/plot-activity.R`; other repositories are grey. Ribbons join
-consecutive weeks, or consecutive days in a monthly graph, where a
-repository has an entry. A monthly ribbon bridges a weekend without an
-entry.
+consecutive weeks where a repository has an entry.
 
-The streak graph uses repository headings and GitHub links in the daily
+The yearly streak graph uses repository headings and GitHub links in the daily
 entries. `github-events.csv`, in the month directory, says up to which day
 the activity was checked, with columns `day`, `pr_opened`, `pr_merged`, `issue_opened`, and
 `issue_closed`. Enter one row per calendar day from
