@@ -9,13 +9,17 @@ project:
   # Only the pages of the journal: not its README, its conventions or its tools.
   render:
     - index.qmd
+    - advertising.md
     - "[0-9]*/**/*.md"
     - "[0-9]*/**/*.qmd"
     # The website starts in October 2026. The overview of the year tells what came before too.
     - "!2026/0[1-9]/**"
     - "!2026/index.md"
   pre-render: _website/pages.lua
-  post-render: _website/feed.lua
+  post-render:
+    - _website/feed.lua
+    # Advertising, an experiment: see "Advertising" in the README.
+    - _website/ads-feed.lua
 
 metadata-files:
   - _website/sidebar.yml
@@ -55,3 +59,6 @@ from: commonmark_x+autolink_bare_uris
 filters:
   - at: pre-ast
     path: _website/title.lua
+  # Advertising, an experiment: see "Advertising" in the README.
+  - at: pre-ast
+    path: _website/ads.lua

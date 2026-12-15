@@ -1,0 +1,44 @@
+# Advertising on the website: an experiment. The entries hold no advertising; _website/ads.lua adds one ad to each
+# page of the website when it is made. See advertising.md, and "Advertising" in the README.
+#
+# mode: house, an ad of tada.science from the list below; none, no advertising.
+mode: house
+
+# Each ad is chosen for a page from the repositories the page links to: the ad whose `repos` the page links to most.
+# When no ad matches, the first ad without `repos` is shown. Only the published page is read.
+ads:
+  - title: "R in Jupyter"
+    text: "Advancing the R experience in Jupyter: kernel architecture, interactive widgets and ecosystem integration."
+    link: https://github.com/jupyter-xeus/xeus-r
+    action: "Explore xeus-r"
+    repos:
+      - xeus-r
+      - xeus
+      - hera
+      - jupyterlab-r-htmlwidget
+      - xeus-r-htmlwidget
+      - jupyterlab-r-errors
+      - jupyterlab-r-progress
+      - jupyter.htmlwidgets
+      - jupyter.widgets.base
+      - jupyter.widgets.controls
+      - jupyter.widgets.generate
+  - title: "tada/shi"
+    text: "A C++20 foundation for R interoperability: expressive APIs, explicit semantics and efficient abstractions."
+    link: https://github.com/tadascience/shi
+    action: "Explore shi"
+    repos: [shi, tada.shi]
+  - title: "Colette"
+    text: "This journal is drafted by Colette, an open-source AI technical editor and chronicler."
+    link: https://github.com/tadascience/colette
+    action: "Meet Colette"
+    repos: [colette, team, journal]
+  - title: "rhythm"
+    text: "The graphs of this journal are drawn by rhythm, from public GitHub activity."
+    link: https://tada.science/rhythm/
+    action: "Explore rhythm"
+    repos: [rhythm]
+  - title: "Work with tada.science"
+    text: "Software engineering, consulting and open-source development. Deep expertise in R."
+    link: https://tada.science/#services
+    action: "What we do"
