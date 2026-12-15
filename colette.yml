@@ -11,14 +11,21 @@ sources:
     - jupyter-xeus/xeus
     - tadascience/*
     - romainfrancois/xeus-r-htmlwidget
+    - r-jupyter/*
+    - systemic-maps/*
   # Repositories that moved: older links and rows use the former name.
   renamed:
-    romainfrancois/xeus-r-htmlwidget: tadascience/xeus-r-htmlwidget
+    romainfrancois/xeus-r-htmlwidget: r-jupyter/jupyterlab-r-htmlwidget
+    tadascience/xeus-r-htmlwidget: r-jupyter/jupyterlab-r-htmlwidget
+    tadascience/hera: r-jupyter/hera
+    tadascience/jupyter.widgets.base: r-jupyter/jupyter.widgets.base
+    tadascience/jupyter.widgets.controls: r-jupyter/jupyter.widgets.controls
+    tadascience/jupyter.widgets.generate: r-jupyter/jupyter.widgets.generate
 graphs:
   workstreams:
     - name: R kernel
       colour: "#036853"
-      repos: [jupyter-xeus/xeus-r, tadascience/hera]
+      repos: [jupyter-xeus/xeus-r, r-jupyter/hera]
     - name: shi
       colour: "#315CB2"
       repos: [tadascience/shi, tadascience/tada.shi]
@@ -26,10 +33,13 @@ graphs:
       colour: "#8A4A22"
       repos:
         - jupyter-xeus/xeus
-        - tadascience/xeus-r-htmlwidget
-        - tadascience/jupyter.widgets.base
-        - tadascience/jupyter.widgets.controls
-        - tadascience/jupyter.widgets.generate
+        - r-jupyter/jupyterlab-r-htmlwidget
+        - r-jupyter/jupyterlab-r-errors
+        - r-jupyter/jupyterlab-r-progress
+        - r-jupyter/jupyter.htmlwidgets
+        - r-jupyter/jupyter.widgets.base
+        - r-jupyter/jupyter.widgets.controls
+        - r-jupyter/jupyter.widgets.generate
     - name: AI team
       colour: "#B03468"
       repos: [tadascience/colette, tadascience/rene, tadascience/team, tadascience/skills]
