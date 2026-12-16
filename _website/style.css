@@ -54,3 +54,7 @@
 .journal-ad-body strong { display: block; margin-bottom: .2rem; }
 .journal-ad-action { display: block; margin-top: .4rem; color: var(--bs-link-color); }
 .journal-ad-body:hover .journal-ad-action { text-decoration: underline; }
+
+/* The heart in the navbar leads to the sponsors page of tada.science: pink, as on GitHub. */
+.navbar a[href="https://github.com/sponsors/tadascience"] .bi { color: #db61a2; }
+.navbar a[href="https://github.com/sponsors/tadascience"]:hover .bi { color: #bf3989; }
