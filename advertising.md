@@ -7,8 +7,9 @@ journal.
 ## What you see
 
 For now, the ads are about tada.science's own projects and services. Each page shows the one that fits what the page
-is about, from the repositories it links to: a day spent on the R kernel shows R in Jupyter, a day spent on Colette
-shows Colette. When none fits, the page shows what tada.science does.
+is about: a day spent on the R kernel shows R in Jupyter, a day spent on Colette shows Colette. Colette, the AI editor
+who drafts the journal, chooses it when drafting the page, from what the page says. A page Colette did not choose for
+shows the ad of the repositories it links to most, and when none fits, what tada.science does.
 
 ## Your ad here?
 
@@ -26,7 +27,7 @@ Questions are welcome at [ad@tada.science](mailto:ad@tada.science).
 
 ## What we do not do
 
-- No tracking. The ad is chosen when the website is made, from the published page alone. Nothing about you is used,
+- No tracking. The ad is chosen for the page, when it is drafted or when the website is made, never for you. Nothing about you is used,
   stored or sent anywhere.
 - No cookies, and no scripts from other sites.
 - No pop-ups, autoplay, or ads inside the text.
