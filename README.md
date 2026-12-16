@@ -67,3 +67,15 @@ days. Use Paris dates and count events on issues and pull requests
 authored by the journal's author in the repositories shown in the
 graph. Count an issue closure only when the author closed it,
 directly or through their own commit or pull request (see `AGENTS.md`).
+
+## Advertising
+
+The website shows one ad on each page of the journal, as an experiment. The entries hold
+none: `_website/ads.lua` adds it when the website is made, from the list in
+`_website/ads.yml`, choosing the ad whose repositories the page links to most, and
+`_website/ads-feed.lua` keeps it out of the feed.
+[advertising.md](advertising.md) tells readers what it does and does not do.
+
+- To stop showing ads, set `mode: none` in `_website/ads.yml`.
+- To remove them, delete `_website/ads.lua`, `_website/ads-feed.lua`, `_website/ads.yml` and `advertising.md`,
+  their lines in `_quarto.yml`, and the `.journal-ad` rules in `_website/style.css`.
