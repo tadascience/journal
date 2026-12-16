@@ -50,6 +50,7 @@ local function html(ad, up)
   return string.format([[<div id="journal-ad" class="journal-ad" role="complementary" aria-label="Advertisement">
 <div class="journal-ad-label"><span>Ad · tada.science</span><a href="%sadvertising.html">Why ads?</a></div>
 <a class="journal-ad-body" href="%s"><strong>%s</strong> <span>%s</span> <span class="journal-ad-action">%s →</span></a>
+<a class="journal-ad-yours" href="https://github.com/sponsors/tadascience">Your ad here?</a>
 </div>
 <script>
 (() => {
