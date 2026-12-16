@@ -38,6 +38,9 @@ website:
       - text: tada.science
         href: https://tada.science
     right:
+      - icon: heart-fill
+        href: https://github.com/sponsors/tadascience
+        aria-label: Sponsor tada.science on GitHub
       - icon: rss
         href: https://tada.science/journal/index.xml
         aria-label: RSS feed
