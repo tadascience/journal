@@ -12,15 +12,17 @@ shows Colette. When none fits, the page shows what tada.science does.
 
 ## Your ad here?
 
-Each ad says "Your ad here?". For now, the ads are tada.science's own, and we are open to showing others: an open-source
-project, a tool, an event or a job, for people who build software, with R and Jupyter in particular.
+Each ad says "Your ad here?", and leads to [tada.science's GitHub Sponsors page](https://github.com/sponsors/tadascience).
+For now, the ads are tada.science's own. We want ads for others to come with sponsoring tada.science: an open-source
+project, a tool, an event or a job, for people who build software, with R and Jupyter in particular. The sponsor
+tiers that include one are still being worked out.
 
 - Your ad would follow the same rules as ours, below: marked "Ad", chosen for the page and never for the reader, a title, a
   sentence and a link, and nothing else.
 - It would show on the pages that are about what it is about.
 - We decide what the journal shows, and say no to what does not fit it.
 
-Write to [ad@tada.science](mailto:ad@tada.science), with what you would like to show and why it fits.
+Questions are welcome at [ad@tada.science](mailto:ad@tada.science).
 
 ## What we do not do
 

@@ -50,7 +50,7 @@ local function html(ad, up)
   return string.format([[<div id="journal-ad" class="journal-ad" role="complementary" aria-label="Advertisement">
 <div class="journal-ad-label"><span>Ad · tada.science</span><a href="%sadvertising.html">Why ads?</a></div>
 <a class="journal-ad-body" href="%s"><strong>%s</strong> <span>%s</span> <span class="journal-ad-action">%s →</span></a>
-<a class="journal-ad-yours" href="%sadvertising.html#your-ad-here">Your ad here?</a>
+<a class="journal-ad-yours" href="https://github.com/sponsors/tadascience">Your ad here?</a>
 </div>
 <script>
 (() => {
@@ -66,7 +66,7 @@ local function html(ad, up)
   addEventListener("DOMContentLoaded", place);
   addEventListener("resize", place);
 })();
-</script>]], up, escape(text(ad.link)), escape(text(ad.title)), escape(text(ad.text)), escape(text(ad.action)), up)
+</script>]], up, escape(text(ad.link)), escape(text(ad.title)), escape(text(ad.text)), escape(text(ad.action)))
 end
 
 function Pandoc(doc)
