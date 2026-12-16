@@ -4,10 +4,12 @@
 # mode: house, an ad of tada.science from the list below; none, no advertising.
 mode: house
 
-# Each ad is chosen for a page from the repositories the page links to: the ad whose `repos` the page links to most.
-# When no ad matches, the first ad without `repos` is shown. Only the published page is read.
+# Colette chooses the ad of a page when drafting it, from the `id`s below, and writes the choice under `pages`, at the end,
+# when the page is saved (`ads.file` in colette.yml). A page that Colette did not choose for gets the ad whose `repos` the page
+# links to most, or else the first ad without `repos`. Only the published page is read.
 ads:
-  - title: "R in Jupyter"
+  - id: xeus-r
+    title: "R in Jupyter"
     text: "Advancing the R experience in Jupyter: kernel architecture, interactive widgets and ecosystem integration."
     link: https://github.com/jupyter-xeus/xeus-r
     action: "Explore xeus-r"
@@ -23,22 +25,29 @@ ads:
       - jupyter.widgets.base
       - jupyter.widgets.controls
       - jupyter.widgets.generate
-  - title: "tada/shi"
+  - id: shi
+    title: "tada/shi"
     text: "A C++20 foundation for R interoperability: expressive APIs, explicit semantics and efficient abstractions."
     link: https://github.com/tadascience/shi
     action: "Explore shi"
     repos: [shi, tada.shi]
-  - title: "Colette"
+  - id: colette
+    title: "Colette"
     text: "This journal is drafted by Colette, an open-source AI technical editor and chronicler."
     link: https://github.com/tadascience/colette
     action: "Meet Colette"
     repos: [colette, team, journal]
-  - title: "rhythm"
+  - id: rhythm
+    title: "rhythm"
     text: "The graphs of this journal are drawn by rhythm, from public GitHub activity."
     link: https://tada.science/rhythm/
     action: "Explore rhythm"
     repos: [rhythm]
-  - title: "Work with tada.science"
+  - id: services
+    title: "Work with tada.science"
     text: "Software engineering, consulting and open-source development. Deep expertise in R."
     link: https://tada.science/#services
     action: "What we do"
+
+# The ad of each page, by day or month: written by Colette.
+pages:

@@ -1,5 +1,5 @@
--- Advertising, an experiment: one ad on each page of the journal (its days, months and years), chosen from what the
--- page itself links to. The entries hold no advertising: it is added here, from _website/ads.yml, when the website is
+-- Advertising, an experiment: one ad on each page of the journal (its days, months and years): the one Colette chose
+-- when drafting the page, or else the one chosen from what the page itself links to. The entries hold no advertising: it is added here, from _website/ads.yml, when the website is
 -- made, and taken out of the feed by _website/ads-feed.lua. No script from elsewhere, no cookie, nothing about the reader. To stop it, set `mode: none` in ads.yml; to
 -- remove it, see "Advertising" in the README.
 
@@ -45,6 +45,19 @@ local function choose(ads, counts)
   return best or fallback
 end
 
+-- The ad that Colette chose when drafting the page, under `pages` in ads.yml: by day, "2026-12-16", or month, "2026-12".
+local function chosen(config, here)
+  local key = here:match("^%d%d%d%d/%d%d/(%d%d%d%d%-%d%d%-%d%d)%.q?md$")
+  local year, month = here:match("^(%d%d%d%d)/(%d%d)/index%.q?md$")
+  key = key or (year and year .. "-" .. month)
+  local id = key and config.pages and config.pages[key]
+  if not id then return nil end
+  for _, ad in ipairs(config.ads) do
+    if text(ad.id) == text(id) then return ad end
+  end
+  return nil
+end
+
 -- A div, not an aside: Quarto folds the table of contents of a page that has an aside.
 local function html(ad, up)
   return string.format([[<div id="journal-ad" class="journal-ad" role="complementary" aria-label="Advertisement">
@@ -76,7 +89,7 @@ function Pandoc(doc)
   if not here:match("^%d%d%d%d/") then return nil end
   local config = settings(root)
   if not config or text(config.mode) ~= "house" or not config.ads then return nil end
-  local ad = choose(config.ads, repositories(doc))
+  local ad = chosen(config, here) or choose(config.ads, repositories(doc))
   if not ad then return nil end
   local _, depth = here:gsub("/", "")
   doc.blocks:insert(pandoc.RawBlock("html", html(ad, string.rep("../", depth))))

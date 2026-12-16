@@ -72,7 +72,9 @@ directly or through their own commit or pull request (see `AGENTS.md`).
 
 The website shows one ad on each page of the journal, as an experiment. The entries hold
 none: `_website/ads.lua` adds it when the website is made, from the list in
-`_website/ads.yml`, choosing the ad whose repositories the page links to most, and
+`_website/ads.yml`. Colette chooses the ad of a page when drafting it, and the choice is kept
+under `pages` in that file when the page is saved (`ads.file` in `colette.yml`). A page
+Colette did not choose for shows the ad whose repositories the page links to most, and
 `_website/ads-feed.lua` keeps it out of the feed.
 [advertising.md](advertising.md) tells readers what it does and does not do.
 
