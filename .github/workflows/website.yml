@@ -15,18 +15,11 @@ permissions:
   contents: read
 
 jobs:
-  website:
+  build:
     # The pages of a private repository can be public: a journal that became private has no website. A fork has none either.
     if: ${{ !github.event.repository.private && !github.event.repository.fork && github.ref_name == 'main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: quarto-dev/quarto-actions/setup@v2
@@ -36,5 +29,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  # Deploying in its own job gives GitHub time to list the uploaded artifact:
+  # deploy-pages sometimes found none when it ran right after the upload.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
