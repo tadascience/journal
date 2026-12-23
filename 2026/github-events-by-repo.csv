@@ -169,7 +169,7 @@ day,repo,events,commits
 355,r-jupyter/preview,8,5
 355,r-jupyter/r-jupyter.github.io,38,3
 355,r-jupyter/roadmap,3,0
-356,jupyter-xeus/xeus-r,23,11
+356,jupyter-xeus/xeus-r,69,27
 356,r-jupyter/hera,22,10
 356,r-jupyter/jupyter,12,9
 356,r-jupyter/jupyter.conflicted,6,4
@@ -190,5 +190,12 @@ day,repo,events,commits
 356,r-jupyter/jupyterlab-r-statusbar,2,1
 356,r-jupyter/preview,20,16
 356,r-jupyter/r-jupyter.github.io,12,8
+356,r-jupyter/roadmap,4,0
 356,tadascience/tada.pkgdown,4,2
-356,tadascience/tadascience.github.io,10,11
+356,tadascience/tadascience.github.io,12,24
+357,jupyter-xeus/xeus-r,2,0
+357,r-jupyter/hera,1,0
+357,r-jupyter/r-jupyter.github.io,2,1
+357,tadascience/gagnant,145,53
+357,tadascience/slap,7,3
+357,tadascience/tada.pkgdown,2,1
