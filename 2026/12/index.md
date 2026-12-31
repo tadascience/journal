@@ -72,4 +72,4 @@ weekends.](activity.png)
 - [30](2026-12-30.md) ✎ — Started jupyter.completion, redesigned the error backtrace, and prepared xeus-r and hera 1.1.0.
 - [31](2026-12-31.md) ✎ — Announced jupyter.progress 0.1.0 and reported aborted cells that stay busy to xeus.
 
-*Draft by Colette (AI), Codex and Claude from the daily entries.*
+*Drafted by Colette (AI), Codex and Claude; edited by [Romain](https://github.com/romainfrancois).*
